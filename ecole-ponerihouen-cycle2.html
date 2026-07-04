@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>École Primaire de Ponérihouen – Cycle 2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+:root {
+  --sky:#4FC3F7; --sun:#FFD54F; --leaf:#66BB6A; --coral:#FF7043;
+  --lavender:#CE93D8; --ocean:#0288D1; --dark:#1A237E; --white:#fff;
+  --radius:20px; --shadow:0 6px 24px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#e0f7fa 0%,#fff8e1 50%,#f3e5f5 100%);min-height:100vh;color:var(--dark)}
+
+/* HEADER */
+header{background:linear-gradient(90deg,var(--ocean) 0%,var(--sky) 60%,var(--leaf) 100%);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,.2);position:sticky;top:0;z-index:100}
+.logo-area{display:flex;align-items:center;gap:12px}
+.logo-icon{font-size:2.2rem}
+.logo-text h1{font-family:'Fredoka One',cursive;color:#fff;font-size:1.2rem;line-height:1.2;text-shadow:2px 2px 4px rgba(0,0,0,.3)}
+.logo-text span{color:var(--sun);font-size:.8rem;font-weight:700}
+.header-right{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700}
+.avatar-bubble{width:40px;height:40px;border-radius:50%;background:var(--sun);display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:3px solid #fff;cursor:pointer}
+.btn-sm{background:rgba(255,255,255,.25);border:2px solid #fff;color:#fff;font-weight:700;padding:5px 14px;border-radius:50px;cursor:pointer;font-size:.82rem;transition:background .2s}
+.btn-sm:hover{background:rgba(255,255,255,.4)}
+.sound-toggle{font-size:1.4rem;cursor:pointer;background:rgba(255,255,255,.2);border:2px solid #fff;border-radius:50px;padding:4px 10px;transition:background .2s}
+.sound-toggle:hover{background:rgba(255,255,255,.4)}
+
+/* SCREENS */
+.screen{display:none;padding:20px 14px 80px;max-width:900px;margin:0 auto}
+.screen.active{display:block}
+
+/* AUTH */
+.auth-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:36px 30px;max-width:440px;margin:24px auto;text-align:center}
+.auth-card h2{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--ocean);margin-bottom:6px}
+.auth-card .sub{color:#888;margin-bottom:22px;font-size:.92rem}
+.form-group{text-align:left;margin-bottom:14px}
+.form-group label{font-weight:700;font-size:.88rem;color:var(--dark);display:block;margin-bottom:5px}
+.form-group input,.form-group select{width:100%;padding:11px 14px;border:2px solid #ddd;border-radius:12px;font-family:'Nunito',sans-serif;font-size:.98rem;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--sky)}
+.btn-primary{width:100%;padding:13px;background:linear-gradient(90deg,var(--ocean),var(--sky));color:#fff;font-family:'Fredoka One',cursive;font-size:1.15rem;border:none;border-radius:50px;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 14px rgba(2,136,209,.4);margin-top:6px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(2,136,209,.5)}
+.auth-toggle{margin-top:16px;font-size:.88rem;color:#666}
+.auth-toggle a{color:var(--ocean);font-weight:700;cursor:pointer}
+
+/* WELCOME */
+.welcome-banner{background:linear-gradient(135deg,var(--ocean),var(--sky));border-radius:var(--radius);padding:24px 26px;color:#fff;margin-bottom:22px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow)}
+.welcome-emoji{font-size:2.8rem}
+.welcome-banner h2{font-family:'Fredoka One',cursive;font-size:1.7rem;margin-bottom:3px}
+.welcome-banner p{opacity:.9;font-size:.9rem}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.stat-card{background:#fff;border-radius:var(--radius);padding:16px 12px;text-align:center;box-shadow:var(--shadow)}
+.stat-card .stat-icon{font-size:1.8rem;margin-bottom:4px}
+.stat-card .stat-val{font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--ocean)}
+.stat-card .stat-lbl{font-size:.72rem;color:#888;font-weight:700;text-transform:uppercase}
+
+/* SUBJECTS */
+.section-title{font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:14px;color:var(--dark);display:flex;align-items:center;gap:8px}
+.subjects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.subject-card{border-radius:var(--radius);padding:20px 16px;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:var(--shadow);color:#fff;text-align:center;overflow:hidden}
+.subject-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.subject-card.francais{background:linear-gradient(135deg,#e53935,#FF7043)}
+.subject-card.maths{background:linear-gradient(135deg,#1565C0,#42A5F5)}
+.subject-card.langues{background:linear-gradient(135deg,#2E7D32,#66BB6A)}
+.subject-card.monde{background:linear-gradient(135deg,#6A1B9A,#CE93D8)}
+.subject-card .subj-icon{font-size:2.6rem;margin-bottom:8px;display:block}
+.subject-card h3{font-family:'Fredoka One',cursive;font-size:1.25rem;margin-bottom:3px}
+.subject-card p{font-size:.78rem;opacity:.9}
+.subject-card .progress-bar-wrap{background:rgba(255,255,255,.3);border-radius:50px;height:7px;margin-top:12px;overflow:hidden}
+.subject-card .progress-bar-fill{height:100%;background:#fff;border-radius:50px;transition:width .5s ease}
+.subject-card .progress-label{font-size:.72rem;margin-top:3px;opacity:.85}
+
+/* BACK BTN */
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #ddd;border-radius:50px;padding:7px 18px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;margin-bottom:18px;transition:border-color .2s}
+.back-btn:hover{border-color:var(--sky);color:var(--ocean)}
+
+/* SUBJECT HEADER */
+.exo-header{border-radius:var(--radius);padding:18px 22px;color:#fff;margin-bottom:18px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.exo-header.francais{background:linear-gradient(135deg,#e53935,#FF7043)}
+.exo-header.maths{background:linear-gradient(135deg,#1565C0,#42A5F5)}
+.exo-header.langues{background:linear-gradient(135deg,#2E7D32,#66BB6A)}
+.exo-header.monde{background:linear-gradient(135deg,#6A1B9A,#CE93D8)}
+.exo-header h2{font-family:'Fredoka One',cursive;font-size:1.5rem}
+.exo-header p{font-size:.85rem;opacity:.9}
+
+/* TOPIC TABS */
+.mode-tabs{display:flex;gap:8px;margin-bottom:16px}
+.mode-tab{flex:1;padding:10px;border-radius:14px;border:2px solid #ddd;background:#fff;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;transition:all .2s;font-size:.9rem;text-align:center}
+.mode-tab.active{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.mode-tab:hover:not(.active){border-color:var(--sky)}
+
+/* TOPIC GRID */
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+.topic-btn{background:#fff;border:2px solid #eee;border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;font-family:'Nunito',sans-serif;font-weight:700}
+.topic-btn:hover{border-color:var(--sky);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.topic-btn .t-icon{font-size:1.8rem;display:block;margin-bottom:5px}
+.topic-btn .t-name{font-size:.9rem;color:var(--dark)}
+.topic-btn .t-score{font-size:.72rem;color:#aaa;margin-top:2px}
+
+/* QUIZ */
+.quiz-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 24px}
+.quiz-progress-bar{height:10px;background:#eee;border-radius:50px;margin-bottom:20px;overflow:hidden}
+.quiz-progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--sky),var(--leaf));transition:width .4s ease}
+.quiz-q-num{font-size:.82rem;color:#aaa;font-weight:700;margin-bottom:6px}
+.quiz-question{font-size:1.3rem;font-weight:800;margin-bottom:20px;color:var(--dark);line-height:1.4}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz-opt{padding:14px 10px;border-radius:14px;border:3px solid #eee;background:#fafafa;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;text-align:center;transition:all .15s}
+.quiz-opt:hover:not(.answered){border-color:var(--sky);background:#e3f6ff}
+.quiz-opt.correct{border-color:var(--leaf);background:#e8f5e9;color:#2E7D32}
+.quiz-opt.wrong{border-color:var(--coral);background:#fbe9e7;color:#bf360c}
+.quiz-opt.answered{cursor:default}
+.speak-btn{background:none;border:2px solid var(--sky);border-radius:50px;padding:6px 14px;cursor:pointer;font-size:.9rem;font-weight:700;color:var(--ocean);margin-bottom:16px;display:inline-flex;align-items:center;gap:6px;transition:background .2s}
+.speak-btn:hover{background:#e3f6ff}
+.feedback-box{margin-top:16px;padding:14px 18px;border-radius:14px;font-weight:700;font-size:.95rem;display:none;align-items:center;gap:10px}
+.feedback-box.show{display:flex}
+.feedback-box.good{background:#e8f5e9;color:#2E7D32}
+.feedback-box.bad{background:#fbe9e7;color:#bf360c}
+.feedback-icon{font-size:1.6rem}
+.btn-next{margin-top:18px;display:none;padding:13px 32px;background:linear-gradient(90deg,var(--ocean),var(--sky));color:#fff;font-family:'Fredoka One',cursive;font-size:1.1rem;border:none;border-radius:50px;cursor:pointer;box-shadow:0 4px 14px rgba(2,136,209,.4);transition:transform .15s}
+.btn-next:hover{transform:translateY(-2px)}
+.btn-next.show{display:block}
+
+/* WRITING EXERCISE */
+.writing-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 24px}
+.writing-prompt{font-size:1.3rem;font-weight:800;margin-bottom:8px;color:var(--dark);line-height:1.4}
+.writing-hint{font-size:.85rem;color:#888;margin-bottom:16px}
+.writing-image{font-size:5rem;text-align:center;margin-bottom:16px;display:block;cursor:pointer}
+.writing-canvas-wrap{position:relative;margin-bottom:14px}
+.writing-canvas{border:3px dashed var(--sky);border-radius:16px;background:#fafeff;touch-action:none;cursor:crosshair;display:block;width:100%}
+.canvas-tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.color-dot{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:transform .15s}
+.color-dot.selected,.color-dot:hover{transform:scale(1.25);border-color:#333}
+.size-btn{background:#fff;border:2px solid #ddd;border-radius:50%;width:30px;height:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:border-color .2s}
+.size-btn.active{border-color:var(--ocean)}
+.canvas-actions{display:flex;gap:8px;margin-top:8px}
+.btn-canvas{padding:8px 18px;border-radius:50px;border:2px solid;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;font-size:.85rem;transition:transform .15s}
+.btn-canvas:hover{transform:translateY(-1px)}
+.btn-canvas.erase{border-color:#FF7043;color:#FF7043;background:#fff}
+.btn-canvas.clear{border-color:#aaa;color:#666;background:#fff}
+.btn-canvas.validate{border-color:var(--leaf);color:#fff;background:var(--leaf)}
+.writing-keyboard{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-bottom:10px}
+.kb-key{padding:8px 4px;background:#fff;border:2px solid #e0e0e0;border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.88rem;text-align:center;transition:background .15s}
+.kb-key:hover{background:var(--sky);color:#fff;border-color:var(--sky)}
+.kb-key.special{background:#f0f0f0;font-size:.7rem}
+.writing-input{width:100%;padding:12px 16px;border:3px solid var(--sky);border-radius:14px;font-family:'Fredoka One',cursive;font-size:1.5rem;letter-spacing:4px;text-align:center;outline:none;margin-bottom:12px;color:var(--dark)}
+.writing-mode-tabs{display:flex;gap:8px;margin-bottom:16px}
+.writing-mode-tab{flex:1;padding:8px;border-radius:12px;border:2px solid #ddd;background:#fff;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;transition:all .2s;font-size:.85rem;text-align:center}
+.writing-mode-tab.active{background:var(--coral);color:#fff;border-color:var(--coral)}
+
+/* RESULT */
+.result-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:36px 28px;text-align:center}
+.result-emoji{font-size:4.5rem;margin-bottom:14px;display:block}
+.result-card h2{font-family:'Fredoka One',cursive;font-size:2rem;margin-bottom:6px}
+.result-card p{color:#666;margin-bottom:20px}
+.result-score-big{font-family:'Fredoka One',cursive;font-size:3.5rem;color:var(--ocean);margin-bottom:6px}
+.stars{font-size:2.2rem;margin-bottom:18px}
+.btn-retry{margin:5px;padding:12px 26px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;border:3px solid;transition:transform .15s}
+.btn-retry:hover{transform:translateY(-2px)}
+.btn-retry.blue{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.btn-retry.outline{background:#fff;color:var(--ocean);border-color:var(--ocean)}
+
+/* PROGRESS SCREEN */
+.prog-subj-card{background:#fff;border-radius:var(--radius);padding:18px 22px;margin-bottom:12px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}
+.prog-icon{font-size:2rem}
+.prog-info{flex:1}
+.prog-info h4{font-family:'Fredoka One',cursive;font-size:1.05rem;color:var(--dark);margin-bottom:5px}
+.prog-bar-wrap{background:#eee;border-radius:50px;height:11px;overflow:hidden}
+.prog-bar-fill{height:100%;border-radius:50px;transition:width .6s ease}
+.prog-bar-fill.francais{background:linear-gradient(90deg,#e53935,#FF7043)}
+.prog-bar-fill.maths{background:linear-gradient(90deg,#1565C0,#42A5F5)}
+.prog-bar-fill.langues{background:linear-gradient(90deg,#2E7D32,#66BB6A)}
+.prog-bar-fill.monde{background:linear-gradient(90deg,#6A1B9A,#CE93D8)}
+.prog-pct{font-family:'Fredoka One',cursive;font-size:1.05rem;color:var(--dark);min-width:44px;text-align:right}
+.trophy-row{display:flex;flex-wrap:wrap;gap:10px}
+.trophy{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);text-align:center;min-width:90px}
+.trophy .t-ico{font-size:1.8rem}
+.trophy .t-lbl{font-size:.72rem;font-weight:700;color:#555;margin-top:3px}
+
+/* ── TEACHER MODE ── */
+.teacher-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.teacher-banner{background:linear-gradient(135deg,#37474F,#607D8B);border-radius:var(--radius);padding:20px 24px;color:#fff;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.teacher-banner h2{font-family:'Fredoka One',cursive;font-size:1.5rem}
+.teacher-filter{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.filter-btn{padding:7px 16px;border-radius:50px;border:2px solid #ddd;background:#fff;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;font-size:.85rem;transition:all .2s}
+.filter-btn.active{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.student-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.student-table th{background:#f0f4ff;padding:10px 12px;text-align:left;font-weight:800;border-bottom:2px solid #ddd;color:var(--dark)}
+.student-table td{padding:9px 12px;border-bottom:1px solid #eee}
+.student-table tr:hover td{background:#f9f9f9}
+.badge-cls{display:inline-block;padding:2px 10px;border-radius:50px;font-size:.75rem;font-weight:700;color:#fff}
+.badge-cls.CP{background:#e53935}
+.badge-cls.CE1{background:#1565C0}
+.badge-cls.CE2{background:#2E7D32}
+.mini-bar-wrap{background:#eee;border-radius:50px;height:7px;overflow:hidden;width:70px;display:inline-block;vertical-align:middle;margin-left:6px}
+.mini-bar{height:100%;border-radius:50px}
+.mini-bar.francais{background:#FF7043}
+.mini-bar.maths{background:#42A5F5}
+.mini-bar.langues{background:#66BB6A}
+.mini-bar.monde{background:#CE93D8}
+.teacher-stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.t-stat{background:#f5f7ff;border-radius:16px;padding:16px;text-align:center}
+.t-stat .ts-val{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--ocean)}
+.t-stat .ts-lbl{font-size:.78rem;color:#888;font-weight:700}
+.teacher-pin-wrap{text-align:center;padding:20px}
+.teacher-pin-wrap h3{font-family:'Fredoka One',cursive;font-size:1.4rem;color:#37474F;margin-bottom:8px}
+.teacher-pin-wrap p{color:#888;margin-bottom:14px}
+.pin-inputs{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.pin-input{width:48px;height:54px;border:3px solid #ddd;border-radius:12px;font-family:'Fredoka One',cursive;font-size:1.6rem;text-align:center;outline:none;transition:border-color .2s}
+.pin-input:focus{border-color:var(--ocean)}
+.teacher-tabs{display:flex;gap:8px;margin-bottom:18px}
+.teacher-tab{flex:1;padding:10px;border-radius:14px;border:2px solid #ddd;background:#fff;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;transition:all .2s;font-size:.88rem;text-align:center}
+.teacher-tab.active{background:#37474F;color:#fff;border-color:#37474F}
+.export-btn{padding:10px 22px;border-radius:50px;background:#37474F;color:#fff;border:none;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;transition:transform .15s}
+.export-btn:hover{transform:translateY(-2px)}
+.chart-bar-wrap{margin-bottom:10px}
+.chart-label{font-size:.82rem;font-weight:700;margin-bottom:3px;color:var(--dark)}
+.chart-outer{background:#eee;border-radius:50px;height:18px;overflow:hidden;position:relative}
+.chart-inner{height:100%;border-radius:50px;transition:width .7s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:8px}
+.chart-inner span{font-size:.72rem;font-weight:800;color:#fff}
+
+/* NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.1);display:flex;justify-content:space-around;align-items:center;padding:7px 0 10px;z-index:99}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:5px 14px;border-radius:12px;transition:background .15s;font-size:.7rem;font-weight:700;color:#aaa}
+.nav-item .nav-ico{font-size:1.4rem}
+.nav-item.active{color:var(--ocean);background:#e3f6ff}
+.nav-item:hover:not(.active){background:#f5f5f5;color:#555}
+
+/* TOAST */
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:11px 26px;border-radius:50px;font-weight:700;font-size:.9rem;opacity:0;transition:all .3s;z-index:200;pointer-events:none;text-align:center;max-width:85vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .subjects-grid,.topic-grid{grid-template-columns:1fr 1fr}
+  .quiz-options{grid-template-columns:1fr}
+  .stats-row{gap:8px}
+  .auth-card{padding:24px 16px}
+  header{padding:10px 14px}
+  .logo-text h1{font-size:.95rem}
+  .writing-keyboard{grid-template-columns:repeat(8,1fr)}
+  .teacher-stats-grid{grid-template-columns:1fr 1fr}
+  .student-table{font-size:.78rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="main-header" style="display:none">
+  <div class="logo-area">
+    <div class="logo-icon">🌴</div>
+    <div class="logo-text">
+      <h1>École de Ponérihouen</h1>
+      <span>⭐ Cycle 2 – CP · CE1 · CE2</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="sound-toggle" id="sound-btn" onclick="toggleSound()" title="Activer/désactiver la voix">🔊</button>
+    <div id="header-name" style="font-size:.85rem"></div>
+    <div class="avatar-bubble" id="header-avatar">😊</div>
+    <button class="btn-sm" onclick="logout()">Quitter</button>
+  </div>
+</header>
+
+<!-- ── LOGIN ── -->
+<div class="screen active" id="screen-login">
+  <div class="auth-card">
+    <div style="font-size:3rem;margin-bottom:6px">🌺</div>
+    <h2>Bonjour !</h2>
+    <p class="sub">Connecte-toi pour jouer et apprendre 🎉</p>
+    <div class="form-group"><label>Ton prénom</label><input type="text" id="login-name" placeholder="Ex : Léa, Tom…" maxlength="30"></div>
+    <div class="form-group"><label>Mot de passe</label><input type="password" id="login-pass" placeholder="••••••"></div>
+    <button class="btn-primary" onclick="doLogin()">🚀 Je me connecte !</button>
+    <div class="auth-toggle">Pas encore inscrit(e) ? <a onclick="showScreen('screen-register')">Crée ton compte</a></div>
+    <div style="margin-top:10px"><a class="auth-toggle" style="cursor:pointer;color:#607D8B;font-size:.82rem" onclick="showTeacherPin()">🔐 Espace maître/maîtresse</a></div>
+  </div>
+</div>
+
+<!-- ── REGISTER ── -->
+<div class="screen" id="screen-register">
+  <div class="auth-card">
+    <div style="font-size:3rem;margin-bottom:6px">🦜</div>
+    <h2>Inscription</h2>
+    <p class="sub">Rejoins l'aventure à Ponérihouen ! 🌴</p>
+    <div class="form-group"><label>Ton prénom</label><input type="text" id="reg-name" placeholder="Ex : Léa, Tom…" maxlength="30"></div>
+    <div class="form-group"><label>Ta classe</label>
+      <select id="reg-class"><option value="">-- Choisis --</option><option value="CP">CP</option><option value="CE1">CE1</option><option value="CE2">CE2</option></select>
+    </div>
+    <div class="form-group"><label>Crée un mot de passe</label><input type="password" id="reg-pass" placeholder="••••••"></div>
+    <button class="btn-primary" onclick="doRegister()">✅ Créer mon compte</button>
+    <div class="auth-toggle">Déjà inscrit(e) ? <a onclick="showScreen('screen-login')">Connecte-toi</a></div>
+  </div>
+</div>
+
+<!-- ── TEACHER PIN ── -->
+<div class="screen" id="screen-teacher-pin">
+  <div class="auth-card">
+    <div style="font-size:3rem;margin-bottom:6px">🔐</div>
+    <h2>Espace Maître</h2>
+    <p class="sub">Entrez le code PIN enseignant</p>
+    <div class="pin-inputs">
+      <input class="pin-input" maxlength="1" id="pin0" oninput="pinNext(0)" type="password">
+      <input class="pin-input" maxlength="1" id="pin1" oninput="pinNext(1)" type="password">
+      <input class="pin-input" maxlength="1" id="pin2" oninput="pinNext(2)" type="password">
+      <input class="pin-input" maxlength="1" id="pin3" oninput="pinNext(3)" type="password">
+    </div>
+    <p style="font-size:.78rem;color:#aaa;margin-bottom:14px">Code par défaut : <strong>1234</strong> (modifiable)</p>
+    <button class="btn-primary" onclick="checkTeacherPin()">🏫 Accéder</button>
+    <div class="auth-toggle" style="margin-top:12px"><a onclick="showScreen('screen-login')">← Retour</a></div>
+  </div>
+</div>
+
+<!-- ── HOME ── -->
+<div class="screen" id="screen-home">
+  <div class="welcome-banner">
+    <div class="welcome-emoji">👋</div>
+    <div>
+      <h2 id="welcome-name">Bonjour !</h2>
+      <p id="welcome-class">Classe • École de Ponérihouen</p>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-val" id="stat-stars">0</div><div class="stat-lbl">Étoiles</div></div>
+    <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-val" id="stat-exercises">0</div><div class="stat-lbl">Exercices</div></div>
+    <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-val" id="stat-streak">0</div><div class="stat-lbl">Jours</div></div>
+  </div>
+  <div class="section-title">📚 Choisis ta matière</div>
+  <div class="subjects-grid">
+    <div class="subject-card francais" onclick="openSubject('francais')">
+      <span class="subj-icon">📖</span><h3>Français</h3><p>Lecture, écriture, grammaire</p>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-home-francais" style="width:0%"></div></div>
+      <div class="progress-label" id="prog-lbl-francais">0 % réussi</div>
+    </div>
+    <div class="subject-card maths" onclick="openSubject('maths')">
+      <span class="subj-icon">🔢</span><h3>Mathématiques</h3><p>Calcul, géométrie, mesures</p>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-home-maths" style="width:0%"></div></div>
+      <div class="progress-label" id="prog-lbl-maths">0 % réussi</div>
+    </div>
+    <div class="subject-card langues" onclick="openSubject('langues')">
+      <span class="subj-icon">🌍</span><h3>Langues</h3><p>Anglais et mots du monde</p>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-home-langues" style="width:0%"></div></div>
+      <div class="progress-label" id="prog-lbl-langues">0 % réussi</div>
+    </div>
+    <div class="subject-card monde" onclick="openSubject('monde')">
+      <span class="subj-icon">🐢</span><h3>Découverte du monde</h3><p>Nature, Calédonie, sciences</p>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-home-monde" style="width:0%"></div></div>
+      <div class="progress-label" id="prog-lbl-monde">0 % réussi</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SUBJECT ── -->
+<div class="screen" id="screen-subject">
+  <button class="back-btn" onclick="goHome()">← Retour</button>
+  <div class="exo-header" id="subj-header">
+    <span id="subj-icon" style="font-size:2.3rem"></span>
+    <div><h2 id="subj-title"></h2><p id="subj-desc"></p></div>
+  </div>
+  <div class="mode-tabs">
+    <button class="mode-tab active" id="tab-quiz" onclick="switchMode('quiz')">🎯 Quiz</button>
+    <button class="mode-tab" id="tab-writing" onclick="switchMode('writing')">✏️ Écriture</button>
+  </div>
+  <div id="panel-quiz">
+    <div class="section-title">🎯 Choisis un thème</div>
+    <div class="topic-grid" id="topic-grid"></div>
+  </div>
+  <div id="panel-writing" style="display:none">
+    <div class="section-title">✏️ Exercices d'écriture</div>
+    <div class="topic-grid" id="writing-topic-grid"></div>
+  </div>
+</div>
+
+<!-- ── QUIZ ── -->
+<div class="screen" id="screen-quiz">
+  <button class="back-btn" onclick="showScreen('screen-subject')">← Retour</button>
+  <div class="quiz-card">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-prog-fill" style="width:0%"></div></div>
+    <div class="quiz-q-num" id="quiz-q-num">Question 1 / 5</div>
+    <button class="speak-btn" id="speak-q-btn" onclick="speakQuestion()" style="display:none">🔊 Écoute la question</button>
+    <div class="quiz-question" id="quiz-q-text"></div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="feedback-box" id="feedback-box"><span class="feedback-icon" id="feedback-icon"></span><span id="feedback-text"></span></div>
+    <button class="btn-next show" id="btn-next" onclick="nextQuestion()" style="display:none">Suivant →</button>
+  </div>
+</div>
+
+<!-- ── WRITING EXERCISE ── -->
+<div class="screen" id="screen-writing">
+  <button class="back-btn" onclick="showScreen('screen-subject')">← Retour</button>
+  <div class="writing-card">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="w-prog-fill" style="width:0%"></div></div>
+    <div class="quiz-q-num" id="w-q-num">Exercice 1 / 5</div>
+    <button class="speak-btn" id="speak-w-btn" onclick="speakWriting()">🔊 Écoute le mot</button>
+    <span class="writing-image" id="w-image" onclick="speakWriting()">🌟</span>
+    <div class="writing-prompt" id="w-prompt"></div>
+    <div class="writing-hint" id="w-hint"></div>
+    <!-- Mode tabs -->
+    <div class="writing-mode-tabs">
+      <button class="writing-mode-tab active" id="wm-keyboard" onclick="setWritingMode('keyboard')">⌨️ Clavier</button>
+      <button class="writing-mode-tab" id="wm-draw" onclick="setWritingMode('draw')">✍️ Dessin</button>
+    </div>
+    <!-- KEYBOARD MODE -->
+    <div id="wmode-keyboard">
+      <div class="writing-keyboard" id="w-keyboard"></div>
+      <input class="writing-input" id="w-input" placeholder="Écris ici…" readonly>
+      <div class="canvas-actions">
+        <button class="btn-canvas clear" onclick="clearWritingInput()">⌫ Effacer tout</button>
+        <button class="btn-canvas validate" onclick="validateWriting()">✅ Valider</button>
+      </div>
+    </div>
+    <!-- DRAW MODE -->
+    <div id="wmode-draw" style="display:none">
+      <div class="canvas-tools">
+        <span style="font-weight:700;font-size:.85rem;margin-right:4px">Couleur :</span>
+        <div class="color-dot selected" style="background:#1A237E" onclick="setColor('#1A237E',this)"></div>
+        <div class="color-dot" style="background:#e53935" onclick="setColor('#e53935',this)"></div>
+        <div class="color-dot" style="background:#2E7D32" onclick="setColor('#2E7D32',this)"></div>
+        <div class="color-dot" style="background:#FF7043" onclick="setColor('#FF7043',this)"></div>
+        <div class="color-dot" style="background:#000" onclick="setColor('#000',this)"></div>
+        <span style="font-weight:700;font-size:.85rem;margin-left:8px;margin-right:4px">Taille :</span>
+        <button class="size-btn active" onclick="setSize(3,this)" style="font-size:.7rem">S</button>
+        <button class="size-btn" onclick="setSize(6,this)" style="font-size:.8rem">M</button>
+        <button class="size-btn" onclick="setSize(10,this)" style="font-size:1rem">L</button>
+      </div>
+      <div class="writing-canvas-wrap">
+        <canvas class="writing-canvas" id="drawing-canvas" height="180"></canvas>
+      </div>
+      <div class="canvas-actions">
+        <button class="btn-canvas erase" onclick="toggleEraser()">🧹 Gomme</button>
+        <button class="btn-canvas clear" onclick="clearCanvas()">🗑️ Tout effacer</button>
+        <button class="btn-canvas validate" onclick="validateWriting()">✅ Valider</button>
+      </div>
+    </div>
+    <div class="feedback-box" id="w-feedback-box"><span class="feedback-icon" id="w-feedback-icon"></span><span id="w-feedback-text"></span></div>
+    <button class="btn-next" id="w-btn-next" onclick="nextWriting()">Suivant →</button>
+  </div>
+</div>
+
+<!-- ── RESULT ── -->
+<div class="screen" id="screen-result">
+  <div class="result-card">
+    <span class="result-emoji" id="result-emoji">🎉</span>
+    <div class="result-score-big" id="result-score"></div>
+    <div class="stars" id="result-stars"></div>
+    <h2 id="result-title"></h2>
+    <p id="result-msg"></p>
+    <div>
+      <button class="btn-retry blue" onclick="retryQuiz()">🔄 Recommencer</button>
+      <button class="btn-retry outline" onclick="goHome()">🏠 Accueil</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROGRESS ── -->
+<div class="screen" id="screen-progress">
+  <div class="section-title">📊 Mes progrès</div>
+  <div class="prog-subj-card"><div class="prog-icon">📖</div><div class="prog-info"><h4>Français</h4><div class="prog-bar-wrap"><div class="prog-bar-fill francais" id="pg-francais" style="width:0%"></div></div></div><div class="prog-pct" id="pct-francais">0 %</div></div>
+  <div class="prog-subj-card"><div class="prog-icon">🔢</div><div class="prog-info"><h4>Mathématiques</h4><div class="prog-bar-wrap"><div class="prog-bar-fill maths" id="pg-maths" style="width:0%"></div></div></div><div class="prog-pct" id="pct-maths">0 %</div></div>
+  <div class="prog-subj-card"><div class="prog-icon">🌍</div><div class="prog-info"><h4>Langues</h4><div class="prog-bar-wrap"><div class="prog-bar-fill langues" id="pg-langues" style="width:0%"></div></div></div><div class="prog-pct" id="pct-langues">0 %</div></div>
+  <div class="prog-subj-card"><div class="prog-icon">🐢</div><div class="prog-info"><h4>Découverte du monde</h4><div class="prog-bar-wrap"><div class="prog-bar-fill monde" id="pg-monde" style="width:0%"></div></div></div><div class="prog-pct" id="pct-monde">0 %</div></div>
+  <div class="section-title" style="margin-top:20px">🏅 Mes trophées</div>
+  <div class="trophy-row" id="trophy-row"><div class="trophy"><div class="t-ico">🔒</div><div class="t-lbl">À découvrir</div></div></div>
+</div>
+
+<!-- ── TEACHER ── -->
+<div class="screen" id="screen-teacher">
+  <div class="teacher-banner">
+    <span style="font-size:2.2rem">🏫</span>
+    <div><h2>Espace Maître / Maîtresse</h2><p style="opacity:.9;font-size:.85rem">École Primaire de Ponérihouen – Cycle 2</p></div>
+  </div>
+  <div class="teacher-tabs">
+    <button class="teacher-tab active" onclick="teacherTab('overview')">📊 Vue globale</button>
+    <button class="teacher-tab" onclick="teacherTab('students')">👧 Élèves</button>
+    <button class="teacher-tab" onclick="teacherTab('settings')">⚙️ Réglages</button>
+  </div>
+  <!-- OVERVIEW -->
+  <div id="t-overview">
+    <div class="teacher-stats-grid" id="t-stats-grid"></div>
+    <div class="section-title">📈 Résultats par matière</div>
+    <div class="teacher-card" id="t-charts"></div>
+  </div>
+  <!-- STUDENTS -->
+  <div id="t-students" style="display:none">
+    <div class="teacher-filter" id="t-filter">
+      <button class="filter-btn active" onclick="filterStudents('all',this)">Tous</button>
+      <button class="filter-btn" onclick="filterStudents('CP',this)">CP</button>
+      <button class="filter-btn" onclick="filterStudents('CE1',this)">CE1</button>
+      <button class="filter-btn" onclick="filterStudents('CE2',this)">CE2</button>
+    </div>
+    <div class="teacher-card" style="overflow-x:auto">
+      <table class="student-table" id="student-table">
+        <thead><tr><th>Élève</th><th>Classe</th><th>⭐</th><th>Exos</th><th>Français</th><th>Maths</th><th>Langues</th><th>Monde</th></tr></thead>
+        <tbody id="student-tbody"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:14px;text-align:right">
+      <button class="export-btn" onclick="exportCSV()">📥 Exporter CSV</button>
+    </div>
+  </div>
+  <!-- SETTINGS -->
+  <div id="t-settings" style="display:none">
+    <div class="teacher-card">
+      <h3 style="font-family:'Fredoka One',cursive;margin-bottom:14px;color:#37474F">⚙️ Réglages</h3>
+      <div class="form-group"><label>Changer le code PIN maître</label><input type="password" id="new-pin" placeholder="Nouveau code (4 chiffres)" maxlength="4"></div>
+      <button class="btn-primary" style="max-width:200px" onclick="changePin()">💾 Enregistrer</button>
+      <hr style="margin:20px 0;border:none;border-top:1px solid #eee">
+      <h4 style="font-family:'Fredoka One',cursive;margin-bottom:10px;color:#37474F">🗑️ Gestion des comptes</h4>
+      <p style="font-size:.85rem;color:#888;margin-bottom:12px">Supprimer un compte élève :</p>
+      <div class="form-group"><select id="del-student-select" style="max-width:300px"></select></div>
+      <button style="padding:10px 22px;border-radius:50px;background:#e53935;color:#fff;border:none;font-family:'Fredoka One',cursive;font-size:.95rem;cursor:pointer" onclick="deleteStudent()">🗑️ Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottom-nav" style="display:none">
+  <div class="nav-item active" id="nav-home" onclick="goHome()"><span class="nav-ico">🏠</span>Accueil</div>
+  <div class="nav-item" id="nav-prog" onclick="goProgress()"><span class="nav-ico">📊</span>Progrès</div>
+  <div class="nav-item" id="nav-help" onclick="speakHelp()"><span class="nav-ico">🔊</span>Aide</div>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const SUBJECTS = {
+  francais:{label:'Français',icon:'📖',color:'francais',desc:'Lecture, écriture, grammaire et vocabulaire',
+    topics:[
+      {id:'alphabet',name:'Alphabet & lettres',icon:'🔤'},
+      {id:'lecture',name:'Lecture & sons',icon:'📗'},
+      {id:'grammaire',name:'Mots & phrases',icon:'✏️'},
+      {id:'vocab',name:'Vocabulaire',icon:'💬'},
+      {id:'conjugaison',name:'Conjugaison',icon:'🔄'},
+      {id:'phrases',name:'Phrases à compléter',icon:'📝'},
+    ]},
+  maths:{label:'Mathématiques',icon:'🔢',color:'maths',desc:'Nombres, calcul, géométrie et mesures',
+    topics:[
+      {id:'nombres',name:"Nombres jusqu'à 100",icon:'🔢'},
+      {id:'calcul',name:'Addition & soustraction',icon:'➕'},
+      {id:'multiplication',name:'Multiplication',icon:'✖️'},
+      {id:'geometrie',name:'Formes géométriques',icon:'📐'},
+      {id:'mesures',name:'Mesures & longueurs',icon:'📏'},
+      {id:'problemes',name:'Petits problèmes',icon:'🧩'},
+    ]},
+  langues:{label:'Langues',icon:'🌍',color:'langues',desc:'Mots en anglais et découverte des langues',
+    topics:[
+      {id:'couleurs',name:'Couleurs en anglais',icon:'🎨'},
+      {id:'animaux_en',name:'Animaux en anglais',icon:'🐾'},
+      {id:'chiffres_en',name:'Chiffres en anglais',icon:'🔟'},
+      {id:'salutations',name:'Salutations du monde',icon:'👋'},
+      {id:'corps_en',name:'Corps humain en anglais',icon:'🙋'},
+      {id:'famille_en',name:'La famille en anglais',icon:'👨‍👩‍👧'},
+    ]},
+  monde:{label:'Découverte du monde',icon:'🐢',color:'monde',desc:'Nature, Nouvelle-Calédonie, sciences',
+    topics:[
+      {id:'nc',name:'Nouvelle-Calédonie',icon:'🌴'},
+      {id:'animaux_nc',name:'Animaux de Calédonie',icon:'🦎'},
+      {id:'corps',name:'Le corps humain',icon:'🧍'},
+      {id:'sciences',name:'Petites sciences',icon:'🔬'},
+      {id:'meteo',name:'Météo & saisons',icon:'🌦️'},
+      {id:'alimentation',name:'Alimentation & santé',icon:'🥗'},
+    ]}
+};
+
+const QUESTIONS = {
+  francais:{
+    alphabet:[
+      {q:"Quelle lettre vient après C dans l'alphabet ?",opts:['B','D','E','F'],ans:1,fb:'D vient après C dans l\'alphabet !'},
+      {q:"Combien de voyelles y a-t-il en français ?",opts:['4','5','6','7'],ans:2,fb:'Les 6 voyelles sont : A, E, I, O, U, Y !'},
+      {q:"Quelle est la 1ère lettre de l'alphabet ?",opts:['B','Z','A','M'],ans:2,fb:'A est la première lettre de l\'alphabet !'},
+      {q:"Laquelle de ces lettres est une voyelle ?",opts:['B','T','R','O'],ans:3,fb:'O est une voyelle !'},
+      {q:"Quelle lettre vient avant Z ?",opts:['Y','X','W','V'],ans:0,fb:'Y vient juste avant Z !'},
+      {q:"Combien de lettres dans l'alphabet français ?",opts:['24','25','26','28'],ans:2,fb:'L\'alphabet français a 26 lettres !'},
+      {q:"Laquelle est une consonne ?",opts:['A','E','I','B'],ans:3,fb:'B est une consonne !'},
+      {q:"Quelle lettre commence le mot ÉCOLE ?",opts:['A','É','I','O'],ans:1,fb:'ÉCOLE commence par la lettre É !'},
+      {q:"Quelle lettre vient après M dans l'alphabet ?",opts:['L','K','N','O'],ans:2,fb:'M, N, O… N vient après M !'},
+      {q:"Laquelle de ces lettres est une voyelle ?",opts:['D','F','U','P'],ans:2,fb:'U est une voyelle !'},
+    ],
+    lecture:[
+      {q:"Quel son entend-on dans CHAT ?",opts:['[sh]','[ch]','[k]','[t]'],ans:1,fb:'CH fait le son [ch] comme dans CHAT !'},
+      {q:"Combien de syllabes dans MAISON ?",opts:['1','2','3','4'],ans:1,fb:'MAI-SON = 2 syllabes !'},
+      {q:"Quelle syllabe commence SOLEIL ?",opts:['SO','SE','SU','SI'],ans:0,fb:'SO-LEIL commence par SO !'},
+      {q:"Quel mot rime avec CHAT ?",opts:['CHIEN','RAT','SOLEIL','ARBRE'],ans:1,fb:'CHAT et RAT riment ensemble !'},
+      {q:"Combien de lettres dans le mot MER ?",opts:['2','3','4','5'],ans:1,fb:'M-E-R = 3 lettres !'},
+      {q:"Combien de syllabes dans PAPILLON ?",opts:['2','3','4','5'],ans:1,fb:'PA-PIL-LON = 3 syllabes !'},
+      {q:"Quel son fait le groupe OU ?",opts:['[o]','[u]','[ou]','[au]'],ans:2,fb:'OU fait le son [ou] comme dans LOUP !'},
+      {q:"Quel mot contient le son [an] ?",opts:['CHAT','MAMAN','LUNE','MER'],ans:1,fb:'MA-MAN contient le son [an] !'},
+      {q:"Combien de syllabes dans ÉCOLE ?",opts:['1','2','3','4'],ans:1,fb:'É-CO-LE = 3 syllabes... mais É-COLE = 2 en pratique !'},
+      {q:"Quel mot rime avec LUNE ?",opts:['SOLEIL','NUIT','DUNE','ÉTOILE'],ans:2,fb:'LUNE et DUNE riment !'},
+    ],
+    grammaire:[
+      {q:"Quel mot est un nom ?",opts:['courir','bleu','arbre','vite'],ans:2,fb:'ARBRE est un nom (désigne une chose) !'},
+      {q:"Quel mot est un verbe ?",opts:['chat','jouer','grand','mer'],ans:1,fb:'JOUER est un verbe (action) !'},
+      {q:"Laquelle est une phrase correcte ?",opts:['court le chien','Le chien court.','chien court le','court chien le'],ans:1,fb:'Une phrase commence par une majuscule et finit par un point !'},
+      {q:"Quel est le pluriel de chat ?",opts:['chats','chates','chat','chatz'],ans:0,fb:'On ajoute S : chat → chats !'},
+      {q:"Quel article va avec arbre ?",opts:['la','les','le','une'],ans:2,fb:'LE arbre → L\'arbre ! (masculin)'},
+      {q:"Quel est le féminin de chien ?",opts:['chiène','chienne','chienes','chienette'],ans:1,fb:'Le féminin de chien est CHIENNE !'},
+      {q:"Quel mot est un adjectif ?",opts:['manger','maison','rouge','vite'],ans:2,fb:'ROUGE est un adjectif (qualifie un nom) !'},
+      {q:"Comment met-on ce nom au pluriel : bateau ?",opts:['bateaux','bateaus','bateauz','bateau'],ans:0,fb:'BATEAU → BATEAUX (les noms en -eau prennent X) !'},
+      {q:"Quel article va avec fleur ?",opts:['le','un','la','les'],ans:2,fb:'LA fleur ! (féminin)'},
+      {q:"Laquelle est une question ?",opts:['Le chat dort.','Viens ici !','Est-ce que tu viens ?','Je mange.'],ans:2,fb:'Une question se termine par un point d\'interrogation ?'},
+    ],
+    vocab:[
+      {q:"Quel mot est le contraire de grand ?",opts:['gros','petit','fort','vite'],ans:1,fb:'GRAND ↔ PETIT !'},
+      {q:"Comment appelle-t-on le petit du chien ?",opts:['chaton','poulain','chiot','agneau'],ans:2,fb:'Le petit du chien est le chiot !'},
+      {q:"Quel mot va avec la mer ?",opts:['forêt','vague','montagne','désert'],ans:1,fb:'La mer a des vagues !'},
+      {q:"Quel animal vit dans la mer ?",opts:['lapin','aigle','poisson','mouton'],ans:2,fb:'Le poisson vit dans la mer !'},
+      {q:"Qu'est-ce qu'un lagon ?",opts:['une montagne','un désert','une mer calme entre récif et côte','une forêt'],ans:2,fb:'Le lagon est la belle mer calme de Nouvelle-Calédonie !'},
+      {q:"Quel mot est le contraire de chaud ?",opts:['tiède','doux','froid','sec'],ans:2,fb:'CHAUD ↔ FROID !'},
+      {q:"Comment appelle-t-on le petit du chat ?",opts:['chiot','poulain','chaton','agneau'],ans:2,fb:'Le petit du chat est le chaton !'},
+      {q:"Quel mot signifie la même chose que content ?",opts:['triste','fâché','heureux','effrayé'],ans:2,fb:'CONTENT et HEUREUX ont le même sens !'},
+      {q:"Quel est le contraire de jour ?",opts:['soir','matin','nuit','midi'],ans:2,fb:'JOUR ↔ NUIT !'},
+      {q:"Quel mot désigne un animal qui vole ?",opts:['serpent','dauphin','aigle','tortue'],ans:2,fb:'L\'AIGLE vole dans le ciel !'},
+    ],
+    conjugaison:[
+      {q:"Comment conjugue-t-on CHANTER au présent avec JE ?",opts:['je chantes','je chante','je chantons','je chantez'],ans:1,fb:'JE CHANTE → on enlève -ER et on ajoute -E !'},
+      {q:"Quelle forme est correcte avec NOUS ?",opts:['nous mangeons','nous mange','nous manges','nous mangez'],ans:0,fb:'NOUS MANGEONS → on ajoute -EONS !'},
+      {q:"Comment conjugue-t-on FINIR au présent avec IL ?",opts:['il finis','il finit','il finissons','il finissez'],ans:1,fb:'IL FINIT → il finit le travail !'},
+      {q:"Quelle forme est correcte avec TU ?",opts:['tu saute','tu sautes','tu sautons','tu sautez'],ans:1,fb:'TU SAUTES → avec TU on ajoute -ES !'},
+      {q:"Quelle est la bonne conjugaison de ÊTRE avec NOUS ?",opts:['nous est','nous es','nous sommes','nous êtes'],ans:2,fb:'NOUS SOMMES → être est un verbe irrégulier !'},
+      {q:"AVOIR au présent avec J\' = ?",opts:["j'est","j'as","j'ai","j'ait"],ans:2,fb:"J'AI → avoir est irrégulier, on dit j'ai !"},
+      {q:"Comment conjugue-t-on JOUER avec VOUS ?",opts:['vous joue','vous jouez','vous jouons','vous joues'],ans:1,fb:'VOUS JOUEZ → avec VOUS on ajoute -EZ !'},
+      {q:"Quelle forme est correcte avec ILS ?",opts:['ils danse','ils danses','ils dansent','ils dansez'],ans:2,fb:'ILS DANSENT → avec ILS/ELLES on ajoute -ENT !'},
+      {q:"Comment dit-on que quelque chose s'est passé hier ?",opts:['présent','futur','passé composé','infinitif'],ans:2,fb:'Pour le passé on utilise le PASSÉ COMPOSÉ !'},
+      {q:"ALLER au présent avec JE = ?",opts:["je ailles","je vais","je alles","je alle"],ans:1,fb:'JE VAIS → aller est un verbe très irrégulier !'},
+    ],
+    phrases:[
+      {q:"Complète : Le chat __ dans le jardin.",opts:['dort','dorment','dormez','dormons'],ans:0,fb:'LE CHAT DORT → singulier, 3e personne !'},
+      {q:"Complète : Les enfants __ à l'école.",opts:['va','allons','vont','allez'],ans:2,fb:'LES ENFANTS VONT → pluriel, 3e personne !'},
+      {q:"Complète : J\'__ un beau livre.",opts:['a','as','ai','ont'],ans:2,fb:"J'AI un beau livre → avoir avec je !"},
+      {q:"Complète : Nous __ du soleil en Calédonie.",opts:['avons','a','as','ont'],ans:0,fb:'NOUS AVONS → avoir avec nous !'},
+      {q:"Quel mot manque ? La tortue __ lentement.",opts:['nage','nageons','nagez','nagent'],ans:0,fb:'LA TORTUE NAGE → singulier !'},
+      {q:"Complète : Tu __ très gentil(le).",opts:['est','suis','es','sommes'],ans:2,fb:'TU ES → être avec tu !'},
+      {q:"Quel mot complète la phrase ? Il fait __ aujourd\'hui.",opts:['chaud','chaude','chauds','chaudes'],ans:0,fb:'IL FAIT CHAUD → invariable !'},
+      {q:"Complète : Les fleurs __ très belles.",opts:['est','sont','es','suis'],ans:1,fb:'LES FLEURS SONT → être avec elles !'},
+      {q:"Quel mot manque ? Je __ mon repas avec une fourchette.",opts:['mange','mangez','mangeons','manges'],ans:0,fb:'JE MANGE → verbe manger avec je !'},
+      {q:"Complète : Elle __ au lagon tous les dimanches.",opts:['nage','nageons','nagez','nagent'],ans:0,fb:'ELLE NAGE → singulier, 3e personne !'},
+    ],
+  },
+  maths:{
+    nombres:[
+      {q:"Quel nombre vient après 19 ?",opts:['18','20','21','17'],ans:1,fb:'Après 19 vient 20 !'},
+      {q:"Quel est le plus grand : 45 ou 54 ?",opts:['45','54','égaux','impossible'],ans:1,fb:'54 est plus grand que 45 !'},
+      {q:"Comment écrit-on trente-deux en chiffres ?",opts:['23','32','322','3'],ans:1,fb:'Trente-deux = 32 !'},
+      {q:"Quel nombre a le chiffre 7 à la dizaine ?",opts:['17','27','70','7'],ans:2,fb:'70 a le 7 aux dizaines !'},
+      {q:"Combien font 4 dizaines ?",opts:['4','14','40','400'],ans:2,fb:'4 dizaines = 40 !'},
+      {q:"Quel est le nombre entre 47 et 49 ?",opts:['46','50','48','51'],ans:2,fb:'47, 48, 49 → le nombre entre 47 et 49 est 48 !'},
+      {q:"Comment écrit-on soixante en chiffres ?",opts:['16','60','600','6'],ans:1,fb:'Soixante = 60 !'},
+      {q:"Quel nombre est plus petit que 35 ?",opts:['36','40','28','35'],ans:2,fb:'28 est plus petit que 35 !'},
+      {q:"Combien de dizaines dans 80 ?",opts:['8','80','18','800'],ans:0,fb:'80 = 8 dizaines !'},
+      {q:"Quel chiffre est à l\'unité dans 67 ?",opts:['6','7','60','70'],ans:1,fb:'Dans 67 : 6 dizaines et 7 unités !'},
+    ],
+    calcul:[
+      {q:"Combien font 7 + 8 ?",opts:['13','14','15','16'],ans:2,fb:'7 + 8 = 15 !'},
+      {q:"Combien font 15 - 6 ?",opts:['7','8','9','10'],ans:2,fb:'15 - 6 = 9 !'},
+      {q:"Quel est le double de 6 ?",opts:['6','8','12','16'],ans:2,fb:'Double de 6 : 6+6=12 !'},
+      {q:"Combien font 23 + 10 ?",opts:['33','32','13','43'],ans:0,fb:'23 + 10 = 33 !'},
+      {q:"Combien font 50 - 20 ?",opts:['20','30','40','70'],ans:1,fb:'50 - 20 = 30 !'},
+      {q:"Combien font 9 + 9 ?",opts:['17','18','19','16'],ans:1,fb:'9 + 9 = 18 !'},
+      {q:"Combien font 20 - 13 ?",opts:['6','7','8','9'],ans:1,fb:'20 - 13 = 7 !'},
+      {q:"Quelle est la moitié de 14 ?",opts:['6','7','8','9'],ans:1,fb:'La moitié de 14 : 14 ÷ 2 = 7 !'},
+      {q:"Combien font 36 + 4 ?",opts:['30','38','40','42'],ans:2,fb:'36 + 4 = 40 !'},
+      {q:"Combien font 100 - 30 ?",opts:['60','70','80','130'],ans:1,fb:'100 - 30 = 70 !'},
+    ],
+    multiplication:[
+      {q:"Combien font 2 × 3 ?",opts:['4','5','6','7'],ans:2,fb:'2 × 3 = 6 ! (2 fois 3)'},
+      {q:"Combien font 5 × 2 ?",opts:['7','8','10','12'],ans:2,fb:'5 × 2 = 10 !'},
+      {q:"Combien font 3 × 4 ?",opts:['10','11','12','13'],ans:2,fb:'3 × 4 = 12 !'},
+      {q:"Combien font 10 × 2 ?",opts:['12','15','20','22'],ans:2,fb:'10 × 2 = 20 !'},
+      {q:"Combien font 4 × 4 ?",opts:['12','14','16','18'],ans:2,fb:'4 × 4 = 16 !'},
+      {q:"Combien font 5 × 5 ?",opts:['20','23','25','28'],ans:2,fb:'5 × 5 = 25 !'},
+      {q:"Combien font 3 × 3 ?",opts:['6','7','8','9'],ans:3,fb:'3 × 3 = 9 !'},
+      {q:"Combien font 2 × 6 ?",opts:['10','11','12','14'],ans:2,fb:'2 × 6 = 12 !'},
+      {q:"Si j\'ai 3 sacs avec 4 bonbons chacun, combien ai-je de bonbons ?",opts:['7','10','12','14'],ans:2,fb:'3 × 4 = 12 bonbons !'},
+      {q:"Combien font 10 × 5 ?",opts:['15','40','50','55'],ans:2,fb:'10 × 5 = 50 !'},
+    ],
+    geometrie:[
+      {q:"Combien de côtés a un carré ?",opts:['3','4','5','6'],ans:1,fb:'Un carré a 4 côtés égaux !'},
+      {q:"Quelle forme a 3 côtés ?",opts:['carré','rectangle','triangle','cercle'],ans:2,fb:'Le triangle a 3 côtés !'},
+      {q:"Comment s\'appelle une figure ronde sans angle ?",opts:['carré','triangle','rectangle','cercle'],ans:3,fb:'Un cercle est rond, sans angle !'},
+      {q:"Combien de coins a un rectangle ?",opts:['2','3','4','5'],ans:2,fb:'Un rectangle a 4 angles droits !'},
+      {q:"Quelle forme ressemble à une boîte de conserve ?",opts:['cube','sphère','cylindre','cône'],ans:2,fb:'Un cylindre ressemble à une boîte de conserve !'},
+      {q:"Quelle figure n\'a pas de côté droit ?",opts:['carré','triangle','cercle','rectangle'],ans:2,fb:'Le CERCLE est une courbe sans côté droit !'},
+      {q:"Un carré et un rectangle : quelle est leur différence ?",opts:['Nombre de côtés','Couleur','Le carré a tous ses côtés égaux','Le rectangle a 3 côtés'],ans:2,fb:'Le carré a 4 côtés TOUS ÉGAUX, le rectangle a des côtés différents !'},
+      {q:"Combien de faces a un cube ?",opts:['4','5','6','8'],ans:2,fb:'Un cube a 6 faces (comme un dé) !'},
+      {q:"Quelle forme ressemble à un ballon de foot ?",opts:['cube','cylindre','sphère','cône'],ans:2,fb:'Une SPHÈRE ressemble à une boule, un ballon !'},
+      {q:"Un triangle a combien d\'angles ?",opts:['2','3','4','6'],ans:1,fb:'Un triangle a 3 angles !'},
+    ],
+    mesures:[
+      {q:"Combien de centimètres dans 1 mètre ?",opts:['10','100','1000','50'],ans:1,fb:'1 mètre = 100 centimètres !'},
+      {q:"Quelle unité mesure une longueur ?",opts:['kg','litre','cm','°C'],ans:2,fb:'Le centimètre (cm) mesure les longueurs !'},
+      {q:"Combien de minutes dans 1 heure ?",opts:['24','60','30','100'],ans:1,fb:'1 heure = 60 minutes !'},
+      {q:"Quelle unité mesure un poids ?",opts:['cm','litre','kg','km'],ans:2,fb:'Le kilogramme (kg) mesure le poids !'},
+      {q:"Si une règle mesure 30 cm, combien font 2 règles ?",opts:['30 cm','50 cm','60 cm','90 cm'],ans:2,fb:'30 + 30 = 60 cm !'},
+      {q:"Combien d\'heures dans une journée ?",opts:['12','20','24','48'],ans:2,fb:'1 journée = 24 heures !'},
+      {q:"Quelle unité mesure une capacité (eau dans une bouteille) ?",opts:['cm','kg','litre','km'],ans:2,fb:'Le LITRE mesure les capacités !'},
+      {q:"Combien de jours dans une semaine ?",opts:['5','6','7','8'],ans:2,fb:'1 semaine = 7 jours !'},
+      {q:"Combien de secondes dans 1 minute ?",opts:['10','30','60','100'],ans:2,fb:'1 minute = 60 secondes !'},
+      {q:"1 km = combien de mètres ?",opts:['10','100','1000','10000'],ans:2,fb:'1 kilomètre = 1000 mètres !'},
+    ],
+    problemes:[
+      {q:"Lina a 12 crayons. Elle en donne 4 à son ami. Combien lui reste-t-il ?",opts:['6','7','8','9'],ans:2,fb:'12 - 4 = 8 crayons !'},
+      {q:"Il y a 5 élèves dans chaque équipe. Il y a 3 équipes. Combien d\'élèves au total ?",opts:['8','12','15','18'],ans:2,fb:'5 × 3 = 15 élèves !'},
+      {q:"Marc a 7 billes. Son frère en a 9. Combien ont-ils en tout ?",opts:['14','15','16','17'],ans:2,fb:'7 + 9 = 16 billes !'},
+      {q:"Un panier contient 20 mangues. On en mange 8. Combien reste-t-il ?",opts:['10','11','12','13'],ans:2,fb:'20 - 8 = 12 mangues !'},
+      {q:"Une pirogue transporte 6 personnes. Combien de personnes dans 4 pirogues ?",opts:['10','20','24','28'],ans:2,fb:'6 × 4 = 24 personnes !'},
+      {q:"J\'ai 15 F et j\'en dépense 7. Combien me reste-t-il ?",opts:['6','7','8','9'],ans:2,fb:'15 - 7 = 8 F !'},
+      {q:"Il y a 3 rangées de 5 chaises. Combien de chaises en tout ?",opts:['8','12','15','20'],ans:2,fb:'3 × 5 = 15 chaises !'},
+      {q:"La plage fait 40 m. Tom en a parcouru 25 m. Combien lui reste-t-il ?",opts:['10','15','20','25'],ans:1,fb:'40 - 25 = 15 m !'},
+      {q:"Je récolte 6 noix de coco par arbre. J\'ai 5 arbres. Combien de noix ?",opts:['11','25','30','36'],ans:2,fb:'6 × 5 = 30 noix de coco !'},
+      {q:"En semaine (5 jours) je lis 2 pages par jour. Combien de pages en tout ?",opts:['7','8','10','12'],ans:2,fb:'5 × 2 = 10 pages !'},
+    ],
+  },
+  langues:{
+    couleurs:[
+      {q:"Comment dit-on rouge en anglais ?",opts:['Blue','Green','Red','Yellow'],ans:2,fb:'"Rouge" se dit RED !'},
+      {q:"Que signifie blue en français ?",opts:['Vert','Bleu','Rouge','Jaune'],ans:1,fb:'BLUE = bleu !'},
+      {q:"Comment dit-on vert en anglais ?",opts:['Green','Grey','Gold','Purple'],ans:0,fb:'"Vert" se dit GREEN !'},
+      {q:"Que signifie yellow en français ?",opts:['Blanc','Orange','Jaune','Violet'],ans:2,fb:'YELLOW = jaune !'},
+      {q:"Comment dit-on blanc en anglais ?",opts:['Black','White','Pink','Brown'],ans:1,fb:'"Blanc" se dit WHITE !'},
+      {q:"Comment dit-on noir en anglais ?",opts:['Brown','Grey','White','Black'],ans:3,fb:'"Noir" se dit BLACK !'},
+      {q:"Que signifie pink en français ?",opts:['Violet','Orange','Rose','Rouge'],ans:2,fb:'PINK = rose !'},
+      {q:"Comment dit-on orange en anglais ?",opts:['Yellow','Orange','Red','Brown'],ans:1,fb:'"Orange" se dit ORANGE (pareil) !'},
+      {q:"Que signifie purple en français ?",opts:['Bleu','Vert','Gris','Violet'],ans:3,fb:'PURPLE = violet !'},
+      {q:"Comment dit-on gris en anglais ?",opts:['Grey','Green','Gold','Pink'],ans:0,fb:'"Gris" se dit GREY !'},
+    ],
+    animaux_en:[
+      {q:"Comment dit-on chien en anglais ?",opts:['Cat','Dog','Bird','Fish'],ans:1,fb:'"Chien" se dit DOG !'},
+      {q:"Que signifie cat en français ?",opts:['Chien','Cheval','Chat','Oiseau'],ans:2,fb:'CAT = chat !'},
+      {q:"Comment dit-on poisson en anglais ?",opts:['Bird','Fish','Frog','Snake'],ans:1,fb:'"Poisson" se dit FISH !'},
+      {q:"Que signifie bird en français ?",opts:['Grenouille','Poisson','Cheval','Oiseau'],ans:3,fb:'BIRD = oiseau !'},
+      {q:"Comment dit-on tortue en anglais ?",opts:['Turtle','Tiger','Toad','Trout'],ans:0,fb:'"Tortue" se dit TURTLE !'},
+      {q:"Que signifie horse en français ?",opts:['Cochon','Cheval','Vache','Mouton'],ans:1,fb:'HORSE = cheval !'},
+      {q:"Comment dit-on grenouille en anglais ?",opts:['Fish','Frog','Fox','Fly'],ans:1,fb:'"Grenouille" se dit FROG !'},
+      {q:"Que signifie rabbit en français ?",opts:['Rat','Renard','Lapin','Ours'],ans:2,fb:'RABBIT = lapin !'},
+      {q:"Comment dit-on requin en anglais ?",opts:['Whale','Shark','Seal','Swan'],ans:1,fb:'"Requin" se dit SHARK !'},
+      {q:"Que signifie butterfly en français ?",opts:['Abeille','Papillon','Libellule','Fourmi'],ans:1,fb:'BUTTERFLY = papillon !'},
+    ],
+    chiffres_en:[
+      {q:"Comment dit-on 1 en anglais ?",opts:['Two','Zero','One','Three'],ans:2,fb:'1 = ONE !'},
+      {q:"Que vaut five en chiffres ?",opts:['4','5','6','7'],ans:1,fb:'FIVE = 5 !'},
+      {q:"Comment dit-on 10 en anglais ?",opts:['Eight','Nine','Ten','Eleven'],ans:2,fb:'10 = TEN !'},
+      {q:"Que vaut three en chiffres ?",opts:['2','3','4','5'],ans:1,fb:'THREE = 3 !'},
+      {q:"Comment dit-on 7 en anglais ?",opts:['Six','Seven','Eight','Nine'],ans:1,fb:'7 = SEVEN !'},
+      {q:"Que vaut nine en chiffres ?",opts:['6','7','8','9'],ans:3,fb:'NINE = 9 !'},
+      {q:"Comment dit-on 4 en anglais ?",opts:['Two','Three','Four','Five'],ans:2,fb:'4 = FOUR !'},
+      {q:"Que vaut eleven en chiffres ?",opts:['10','11','12','13'],ans:1,fb:'ELEVEN = 11 !'},
+      {q:"Comment dit-on 20 en anglais ?",opts:['Twelve','Twenty','Thirty','Forty'],ans:1,fb:'20 = TWENTY !'},
+      {q:"Que vaut zero en chiffres ?",opts:['0','1','2','10'],ans:0,fb:'ZERO = 0 !'},
+    ],
+    salutations:[
+      {q:"Comment dit-on bonjour en anglais ?",opts:['Goodbye','Thank you','Hello','Please'],ans:2,fb:'"Bonjour" se dit HELLO !'},
+      {q:"Que signifie merci en kanak ajié ?",opts:['Au revoir','Bonjour','Whaaro','Eiaa'],ans:2,fb:'En ajié, merci se dit WHAARO !'},
+      {q:"Comment dit-on au revoir en anglais ?",opts:['Hello','Yes','Goodbye','Please'],ans:2,fb:'"Au revoir" se dit GOODBYE !'},
+      {q:"Comment dit-on bonjour en espagnol ?",opts:['Ciao','Bonjour','Hola','Salut'],ans:2,fb:'En espagnol : HOLA !'},
+      {q:"Comment dit-on merci en anglais ?",opts:['Please','Sorry','Hello','Thank you'],ans:3,fb:'"Merci" se dit THANK YOU !'},
+      {q:"Comment dit-on s\'il vous plaît en anglais ?",opts:['Sorry','Please','Excuse me','Welcome'],ans:1,fb:'"S\'il vous plaît" se dit PLEASE !'},
+      {q:"Comment dit-on bonjour en japonais ?",opts:['Ni hao','Konnichiwa','Namaste','Ciao'],ans:1,fb:'En japonais : KONNICHIWA !'},
+      {q:"Que signifie sorry en français ?",opts:['Bonjour','Merci','Désolé','Bravo'],ans:2,fb:'SORRY = désolé / pardon !'},
+      {q:"Comment dit-on bravo en anglais ?",opts:['Hello','Well done','Thank you','Yes'],ans:1,fb:'"Bravo" se dit WELL DONE !'},
+      {q:"Comment dit-on bonne nuit en anglais ?",opts:['Good morning','Good afternoon','Good night','Goodnight… pareil !'],ans:3,fb:'GOOD NIGHT = bonne nuit !'},
+    ],
+    corps_en:[
+      {q:"Comment dit-on tête en anglais ?",opts:['Hand','Head','Heart','Heel'],ans:1,fb:'"Tête" se dit HEAD !'},
+      {q:"Que signifie hand en français ?",opts:['Pied','Genou','Main','Bras'],ans:2,fb:'HAND = main !'},
+      {q:"Comment dit-on yeux en anglais ?",opts:['Ears','Eyes','Nose','Mouth'],ans:1,fb:'"Yeux" se dit EYES !'},
+      {q:"Que signifie foot en français ?",opts:['Main','Bras','Genou','Pied'],ans:3,fb:'FOOT = pied !'},
+      {q:"Comment dit-on nez en anglais ?",opts:['Nose','Knee','Neck','Nail'],ans:0,fb:'"Nez" se dit NOSE !'},
+      {q:"Que signifie ear en français ?",opts:['Œil','Oreille','Bouche','Nez'],ans:1,fb:'EAR = oreille !'},
+      {q:"Comment dit-on bouche en anglais ?",opts:['Mouth','Mouse','Mole','Moon'],ans:0,fb:'"Bouche" se dit MOUTH !'},
+      {q:"Que signifie arm en français ?",opts:['Jambe','Pied','Bras','Dos'],ans:2,fb:'ARM = bras !'},
+      {q:"Comment dit-on cheveux en anglais ?",opts:['Hear','Hair','Here','Hare'],ans:1,fb:'"Cheveux" se dit HAIR !'},
+      {q:"Que signifie leg en français ?",opts:['Bras','Genou','Pied','Jambe'],ans:3,fb:'LEG = jambe !'},
+    ],
+    famille_en:[
+      {q:"Comment dit-on mère en anglais ?",opts:['Father','Sister','Mother','Brother'],ans:2,fb:'"Mère" se dit MOTHER !'},
+      {q:"Que signifie father en français ?",opts:['Frère','Mère','Père','Sœur'],ans:2,fb:'FATHER = père !'},
+      {q:"Comment dit-on frère en anglais ?",opts:['Sister','Brother','Mother','Father'],ans:1,fb:'"Frère" se dit BROTHER !'},
+      {q:"Que signifie sister en français ?",opts:['Mère','Frère','Père','Sœur'],ans:3,fb:'SISTER = sœur !'},
+      {q:"Comment dit-on grand-mère en anglais ?",opts:['Grandfather','Grandmother','Uncle','Aunt'],ans:1,fb:'"Grand-mère" se dit GRANDMOTHER !'},
+      {q:"Que signifie uncle en français ?",opts:['Tante','Cousin','Oncle','Neveu'],ans:2,fb:'UNCLE = oncle !'},
+      {q:"Comment dit-on bébé en anglais ?",opts:['Child','Baby','Boy','Girl'],ans:1,fb:'"Bébé" se dit BABY !'},
+      {q:"Que signifie friend en français ?",opts:['Famille','Ami','Voisin','Inconnu'],ans:1,fb:'FRIEND = ami !'},
+      {q:"Comment dit-on famille en anglais ?",opts:['Friend','House','Family','Home'],ans:2,fb:'"Famille" se dit FAMILY !'},
+      {q:"Que signifie grandfather en français ?",opts:['Grand-père','Grand-mère','Père','Oncle'],ans:0,fb:'GRANDFATHER = grand-père !'},
+    ],
+  },
+  monde:{
+    nc:[
+      {q:"Quelle est la capitale de la Nouvelle-Calédonie ?",opts:['Paris','Nouméa','Sydney','Ponérihouen'],ans:1,fb:'La capitale est NOUMÉA !'},
+      {q:"Dans quel océan se trouve la Nouvelle-Calédonie ?",opts:['Atlantique','Indien','Pacifique','Arctique'],ans:2,fb:'La Nouvelle-Calédonie est dans l\'océan PACIFIQUE !'},
+      {q:"Comment s\'appelle le peuple d\'origine de Calédonie ?",opts:['Maori','Polynésien','Kanak','Créole'],ans:2,fb:'Les peuples autochtones sont les KANAK !'},
+      {q:"Quel minerai est extrait en Nouvelle-Calédonie ?",opts:['Or','Nickel','Charbon','Fer'],ans:1,fb:'La Nouvelle-Calédonie est célèbre pour son NICKEL !'},
+      {q:"Comment appelle-t-on la mer lagonaire de Calédonie ?",opts:['La mer Rouge','Le lagon','L\'océan','La baie'],ans:1,fb:'C\'est le LAGON, classé à l\'UNESCO !'},
+      {q:"Ponérihouen se trouve sur quelle côte de la Grande Terre ?",opts:['Côte Ouest','Côte Est','Côte Sud','Côte Nord'],ans:1,fb:'Ponérihouen est sur la CÔTE EST de la Grande Terre !'},
+      {q:"Comment s\'appelle la grande île principale de Nouvelle-Calédonie ?",opts:['Île des Pins','Île Ouen','Grande Terre','Maré'],ans:2,fb:'La grande île principale s\'appelle la GRANDE TERRE !'},
+      {q:"Quelle langue officielle parle-t-on en Nouvelle-Calédonie ?",opts:['Anglais','Espagnol','Français','Portugais'],ans:2,fb:'La langue officielle de la Nouvelle-Calédonie est le FRANÇAIS !'},
+      {q:"Quel est le statut politique de la Nouvelle-Calédonie ?",opts:['Un pays indépendant','Un département français','Une collectivité spéciale française','Une colonie'],ans:2,fb:'La Nouvelle-Calédonie est une COLLECTIVITÉ SPÉCIALE française !'},
+      {q:"Comment s\'appelle la monnaie utilisée en Nouvelle-Calédonie ?",opts:['Euro','Dollar','Franc CFP','Yen'],ans:2,fb:'On utilise le FRANC CFP (ou franc Pacifique) !'},
+    ],
+    animaux_nc:[
+      {q:"Quel est l\'oiseau emblématique de la Nouvelle-Calédonie ?",opts:['Perroquet','Cagou','Hibou','Aigle'],ans:1,fb:'Le CAGOU est l\'oiseau emblème !'},
+      {q:"Quel reptile unique vit en Nouvelle-Calédonie ?",opts:['Crocodile','Caméléon','Gecko géant','Varan'],ans:2,fb:'Le GECKO GÉANT est unique à la Calédonie !'},
+      {q:"Quel insecte produit du miel ?",opts:['Guêpe','Abeille','Fourmi','Mouche'],ans:1,fb:'L\'ABEILLE produit du miel !'},
+      {q:"Comment s\'appelle le cerf de Nouvelle-Calédonie ?",opts:['Cerf rusa','Cerf élaphe','Caribou','Renne'],ans:0,fb:'Le CERF RUSA est présent en Calédonie !'},
+      {q:"Quel animal marin pond des œufs sur nos plages ?",opts:['Dauphin','Requin','Tortue marine','Baleine'],ans:2,fb:'La TORTUE MARINE pond ses œufs sur la plage !'},
+      {q:"Le cagou peut-il voler ?",opts:['Oui, très haut','Oui, un peu','Non, il ne vole pas','Oui, mais sous l\'eau'],ans:2,fb:'Le cagou est un oiseau qui ne VOLE PAS ! Il court vite.'},
+      {q:"Quel poisson coloré vit dans les récifs de Calédonie ?",opts:['Saumon','Thon','Poisson-clown','Truite'],ans:2,fb:'Le POISSON-CLOWN vit dans les récifs coralliens !'},
+      {q:"Quel mammifère marin peut-on observer depuis nos côtes ?",opts:['Éléphant de mer','Baleine à bosse','Lion de mer','Phoque'],ans:1,fb:'La BALEINE À BOSSE passe près de nos côtes en hiver !'},
+      {q:"Comment s\'appelle le lézard à queue bleue de Calédonie ?",opts:['Scinque à queue bleue','Varan bleu','Caméléon','Gecko bleu'],ans:0,fb:'Le SCINQUE à queue bleue est un lézard unique en Calédonie !'},
+      {q:"Quel oiseau chante la nuit en Calédonie ?",opts:['Cagou','Notou','Roussette','Pétrel'],ans:0,fb:'Le CAGOU pousse son cri caractéristique surtout la nuit !'},
+    ],
+    corps:[
+      {q:"Combien de doigts a une main ?",opts:['4','5','6','10'],ans:1,fb:'Une main a 5 doigts !'},
+      {q:"Quel organe pompe le sang ?",opts:['Poumon','Cerveau','Cœur','Estomac'],ans:2,fb:'Le CŒUR pompe le sang !'},
+      {q:"Avec quoi respire-t-on ?",opts:['Le cœur','L\'estomac','Les poumons','Le foie'],ans:2,fb:'On respire avec les POUMONS !'},
+      {q:"Combien d\'os a le corps humain environ ?",opts:['50','100','206','350'],ans:2,fb:'Le corps a environ 206 OS !'},
+      {q:"Quel sens utilise-t-on pour entendre ?",opts:['La vue','Le toucher','L\'odorat','L\'ouïe'],ans:3,fb:'L\'OUÏE nous permet d\'entendre !'},
+      {q:"Quel organe sert à digérer les aliments ?",opts:['Le cœur','L\'estomac','Le cerveau','Les poumons'],ans:1,fb:'L\'ESTOMAC digère les aliments !'},
+      {q:"Combien de sens a l\'être humain ?",opts:['3','4','5','6'],ans:2,fb:'Les 5 sens : vue, ouïe, odorat, goût, toucher !'},
+      {q:"Quel organe contrôle tout le corps ?",opts:['Le cœur','L\'estomac','Le cerveau','Le foie'],ans:2,fb:'Le CERVEAU est le centre de commande du corps !'},
+      {q:"Combien de dents définitives a un adulte ?",opts:['20','28','32','36'],ans:2,fb:'Un adulte a 32 dents définitives !'},
+      {q:"Quelle partie du corps protège le cerveau ?",opts:['La colonne vertébrale','Les côtes','Le crâne','Les vertèbres'],ans:2,fb:'Le CRÂNE protège le cerveau comme un casque !'},
+    ],
+    sciences:[
+      {q:"Qu\'est-ce qu\'une plante a besoin pour vivre ?",opts:['Seulement eau','Eau, lumière et air','Seulement lumière','Que du sol'],ans:1,fb:'Les plantes ont besoin d\'EAU, de LUMIÈRE et d\'AIR !'},
+      {q:"Dans quel état l\'eau est-elle quand elle est très froide ?",opts:['Liquide','Gazeux','Solide (glace)','Elle disparaît'],ans:2,fb:'L\'eau très froide devient de la GLACE !'},
+      {q:"Qu\'est-ce que le Soleil ?",opts:['Une planète','Une étoile','La Lune','Un satellite'],ans:1,fb:'Le Soleil est une ÉTOILE !'},
+      {q:"Qu\'est-ce qu\'un volcan ?",opts:['Une grande montagne froide','Une ouverture d\'où sort de la lave','Un fleuve','Un tremblement de terre'],ans:1,fb:'Un volcan crache de la LAVE !'},
+      {q:"Pourquoi les feuilles tombent en automne ?",opts:['Elles ont peur','L\'arbre économise l\'énergie','Elles vieillissent','Le vent les arrache'],ans:1,fb:'L\'arbre économise ses ressources !'},
+      {q:"Quel gaz les plantes rejettent-elles dans l\'air ?",opts:['Azote','Dioxyde de carbone','Oxygène','Hydrogène'],ans:2,fb:'Les plantes produisent de l\'OXYGÈNE, indispensable à notre vie !'},
+      {q:"Comment appelle-t-on l\'eau qui tombe du ciel ?",opts:['Rosée','Pluie','Brouillard','Grêle'],ans:1,fb:'L\'eau qui tombe du ciel s\'appelle la PLUIE !'},
+      {q:"Qu\'est-ce qu\'un herbivore ?",opts:['Un animal qui mange de la viande','Un animal qui mange des plantes','Un animal qui mange tout','Un animal qui ne mange pas'],ans:1,fb:'Un HERBIVORE mange des plantes (herbe, feuilles…) !'},
+      {q:"Pourquoi flotte-t-on dans l\'eau de mer ?",opts:['Parce que l\'eau est chaude','À cause des vagues','Car l\'eau salée pousse vers le haut','Car on nage bien'],ans:2,fb:'L\'eau SALÉE est plus dense et nous pousse vers le haut !'},
+      {q:"Qu\'est-ce qu\'un carnivore ?",opts:['Il mange des plantes','Il mange de la viande','Il mange des fruits','Il ne mange rien'],ans:1,fb:'Un CARNIVORE mange de la viande !'},
+    ],
+    meteo:[
+      {q:"Quelle saison est chaude et pluvieuse en Nouvelle-Calédonie ?",opts:['La saison fraîche','La saison sèche','La saison chaude (humide)','L\'automne'],ans:2,fb:'La saison CHAUDE (novembre-avril) est humide et pluvieuse !'},
+      {q:"Comment appelle-t-on une tempête tropicale très violente ?",opts:['Tornade','Cyclone','Orage','Typhon'],ans:1,fb:'Un CYCLONE est une tempête tropicale très puissante !'},
+      {q:"Quel instrument mesure la température ?",opts:['Baromètre','Pluviomètre','Thermomètre','Boussole'],ans:2,fb:'Le THERMOMÈTRE mesure la température en degrés !'},
+      {q:"Que signifie un ciel nuageux ?",opts:['Le ciel est bleu','Il y a des éclairs','Le ciel est couvert de nuages','Il pleut fort'],ans:2,fb:'Un ciel NUAGEUX est couvert de nuages !'},
+      {q:"À quelle période y a-t-il des risques de cyclone en Calédonie ?",opts:['Juillet-Août','Novembre-Avril','Juin-Septembre','Toute l\'année'],ans:1,fb:'Les cyclones frappent surtout de NOVEMBRE à AVRIL !'},
+      {q:"Qu\'est-ce que le vent ?",opts:['De l\'eau qui coule','De l\'air en mouvement','De la pluie froide','De la vapeur'],ans:1,fb:'Le vent est de l\'AIR EN MOUVEMENT !'},
+      {q:"Comment appelle-t-on la pluie fine et légère ?",opts:['Averse','Bruine','Orage','Grêle'],ans:1,fb:'La BRUINE est une pluie très fine !'},
+      {q:"Quel temps fait-il quand il y a du soleil et des nuages ?",opts:['Mauvais temps','Temps nuageux','Temps variable','Temps orageux'],ans:2,fb:'Soleil + nuages = TEMPS VARIABLE !'},
+      {q:"Que fait-on pour se protéger d\'un cyclone ?",opts:['On va à la plage','On reste dehors','On ferme volets et portes, on reste à l\'abri','On monte sur les arbres'],ans:2,fb:'Lors d\'un cyclone, on SE MET À L\'ABRI et on ferme tout !'},
+      {q:"Comment s\'appelle la période sèche et fraîche en Calédonie ?",opts:['La saison des pluies','L\'hiver australien','La saison fraîche (mai-octobre)','Le printemps'],ans:2,fb:'La SAISON FRAÎCHE (mai-octobre) est sèche et agréable !'},
+    ],
+    alimentation:[
+      {q:"Quel aliment donne de l\'énergie pour la journée ?",opts:['Sucre en poudre','Pain et céréales','Bonbons','Chips'],ans:1,fb:'Le PAIN et les CÉRÉALES donnent de l\'énergie durable !'},
+      {q:"Combien de repas par jour recommande-t-on ?",opts:['1','2','3','5'],ans:2,fb:'On recommande 3 repas par jour (+ une collation si besoin) !'},
+      {q:"Quel aliment est riche en protéines ?",opts:['Biscuits','Sucre','Poisson et viande','Boissons sucrées'],ans:2,fb:'Le POISSON et la VIANDE sont riches en protéines !'},
+      {q:"Pourquoi faut-il manger des fruits et légumes ?",opts:['Pour avoir des caries','Pour leurs vitamines et fibres','Pour grossir','Parce qu\'ils sont sucrés'],ans:1,fb:'Les fruits et légumes apportent des VITAMINES et des FIBRES !'},
+      {q:"Quel aliment donne du calcium pour les os ?",opts:['Chips','Bonbons','Lait et fromage','Viande rouge'],ans:2,fb:'Le LAIT et le FROMAGE apportent du calcium pour les os !'},
+      {q:"La noix de coco est un fruit qui pousse en Calédonie. À quelle famille appartient-elle ?",opts:['Agrumes','Fruits tropicaux','Baies','Légumes'],ans:1,fb:'La noix de coco est un FRUIT TROPICAL !'},
+      {q:"Quelle boisson est la meilleure pour la santé ?",opts:['Soda','Jus de fruits sucré','Eau','Lait chocolaté'],ans:2,fb:'L\'EAU est la meilleure boisson pour la santé !'},
+      {q:"Combien de fois par jour doit-on se brosser les dents ?",opts:['1 fois','2 fois','4 fois','Jamais'],ans:1,fb:'On doit se brosser les dents AU MOINS 2 FOIS par jour !'},
+      {q:"Qu\'est-ce qu\'un légume racine ?",opts:['Tomate','Patate douce','Banane','Ananas'],ans:1,fb:'La PATATE DOUCE est un légume racine (elle pousse sous terre) !'},
+      {q:"Pourquoi faut-il varier son alimentation ?",opts:['Pour ne pas s\'ennuyer','Pour apporter tous les nutriments nécessaires','Pour dépenser plus','Parce que c\'est la mode'],ans:1,fb:'Varier l\'alimentation apporte TOUS LES NUTRIMENTS dont le corps a besoin !'},
+    ],
+  }
+};
+
+// WRITING EXERCISES
+const WRITING_EXERCISES = {
+  francais:[
+    {word:'CHAT',image:'🐱',hint:'Un animal qui fait miaou',speak:'chat'},
+    {word:'LUNE',image:'🌙',hint:'Elle brille la nuit',speak:'lune'},
+    {word:'ARBRE',image:'🌳',hint:'Il pousse dans la forêt',speak:'arbre'},
+    {word:'MAISON',image:'🏠',hint:'On y habite',speak:'maison'},
+    {word:'SOLEIL',image:'☀️',hint:'Il brille dans le ciel',speak:'soleil'},
+    {word:'POISSON',image:'🐟',hint:'Il nage dans l\'eau',speak:'poisson'},
+    {word:'FLEUR',image:'🌸',hint:'Elle est jolie dans le jardin',speak:'fleur'},
+    {word:'LAGON',image:'🌊',hint:'La belle mer de Calédonie',speak:'lagon'},
+    {word:'LIVRE',image:'📖',hint:'On le lit pour apprendre',speak:'livre'},
+    {word:'CRAYON',image:'✏️',hint:'On écrit avec lui',speak:'crayon'},
+    {word:'ECOLE',image:'🏫',hint:'On y apprend chaque jour',speak:'école'},
+    {word:'AMIE',image:'👧',hint:'Elle joue avec moi',speak:'amie'},
+    {word:'CHIEN',image:'🐕',hint:'Il fait ouaf ouaf',speak:'chien'},
+    {word:'OISEAU',image:'🐦',hint:'Il vole dans le ciel',speak:'oiseau'},
+    {word:'PLAGE',image:'🏖️',hint:'Le sable et la mer',speak:'plage'},
+    {word:'NUIT',image:'🌃',hint:'Quand il fait noir et qu\'on dort',speak:'nuit'},
+    {word:'PAIN',image:'🍞',hint:'On le mange au petit déjeuner',speak:'pain'},
+    {word:'PLUIE',image:'🌧️',hint:'L\'eau qui tombe du ciel',speak:'pluie'},
+    {word:'TABLE',image:'🪑',hint:'On pose les assiettes dessus',speak:'table'},
+    {word:'ROUTE',image:'🛣️',hint:'On roule dessus en voiture',speak:'route'},
+  ],
+  maths:[
+    {word:'CINQ',image:'5️⃣',hint:'Le nombre après quatre',speak:'cinq'},
+    {word:'DEUX',image:'2️⃣',hint:'Un plus un',speak:'deux'},
+    {word:'HUIT',image:'8️⃣',hint:'Le nombre après sept',speak:'huit'},
+    {word:'ZERO',image:'0️⃣',hint:'Il ne vaut rien mais il est important',speak:'zéro'},
+    {word:'DIX',image:'🔟',hint:'Dix doigts sur les mains',speak:'dix'},
+    {word:'CENT',image:'💯',hint:'Dix fois dix',speak:'cent'},
+    {word:'ROND',image:'⭕',hint:'Comme un cercle',speak:'rond'},
+    {word:'CARRE',image:'🔲',hint:'Quatre côtés égaux',speak:'carré'},
+    {word:'PLUS',image:'➕',hint:'Signe de l\'addition',speak:'plus'},
+    {word:'MOINS',image:'➖',hint:'Signe de la soustraction',speak:'moins'},
+    {word:'TROIS',image:'3️⃣',hint:'Un plus deux',speak:'trois'},
+    {word:'SEPT',image:'7️⃣',hint:'Le nombre avant huit',speak:'sept'},
+    {word:'NEUF',image:'9️⃣',hint:'Le nombre avant dix',speak:'neuf'},
+    {word:'TOTAL',image:'🧮',hint:'La somme de tout',speak:'total'},
+    {word:'ANGLE',image:'📐',hint:'Le coin d\'une forme géométrique',speak:'angle'},
+    {word:'LITRE',image:'🫙',hint:'On mesure l\'eau en…',speak:'litre'},
+    {word:'METRE',image:'📏',hint:'100 centimètres font un…',speak:'mètre'},
+    {word:'HEURE',image:'🕐',hint:'60 minutes font une…',speak:'heure'},
+    {word:'POIDS',image:'⚖️',hint:'On le mesure en kilogrammes',speak:'poids'},
+    {word:'FORME',image:'🔷',hint:'Carré, triangle, cercle sont des…',speak:'forme'},
+  ],
+  langues:[
+    {word:'CAT',image:'🐱',hint:'Le chat en anglais',speak:'cat'},
+    {word:'DOG',image:'🐶',hint:'Le chien en anglais',speak:'dog'},
+    {word:'RED',image:'🔴',hint:'Le rouge en anglais',speak:'red'},
+    {word:'SUN',image:'☀️',hint:'Le soleil en anglais',speak:'sun'},
+    {word:'FISH',image:'🐟',hint:'Le poisson en anglais',speak:'fish'},
+    {word:'ONE',image:'1️⃣',hint:'Le un en anglais',speak:'one'},
+    {word:'BLUE',image:'🔵',hint:'Le bleu en anglais',speak:'blue'},
+    {word:'BIRD',image:'🐦',hint:'L\'oiseau en anglais',speak:'bird'},
+    {word:'TREE',image:'🌳',hint:'L\'arbre en anglais',speak:'tree'},
+    {word:'MOON',image:'🌙',hint:'La lune en anglais',speak:'moon'},
+    {word:'HAND',image:'✋',hint:'La main en anglais',speak:'hand'},
+    {word:'BOOK',image:'📚',hint:'Le livre en anglais',speak:'book'},
+    {word:'RAIN',image:'🌧️',hint:'La pluie en anglais',speak:'rain'},
+    {word:'STAR',image:'⭐',hint:'L\'étoile en anglais',speak:'star'},
+    {word:'FROG',image:'🐸',hint:'La grenouille en anglais',speak:'frog'},
+    {word:'NOSE',image:'👃',hint:'Le nez en anglais',speak:'nose'},
+    {word:'HEAD',image:'🤔',hint:'La tête en anglais',speak:'head'},
+    {word:'FIVE',image:'5️⃣',hint:'Le cinq en anglais',speak:'five'},
+    {word:'GREEN',image:'💚',hint:'Le vert en anglais',speak:'green'},
+    {word:'WHITE',image:'⬜',hint:'Le blanc en anglais',speak:'white'},
+  ],
+  monde:[
+    {word:'LAGON',image:'🌊',hint:'La mer calme de Calédonie',speak:'lagon'},
+    {word:'CAGOU',image:'🦢',hint:'L\'oiseau emblème de Calédonie',speak:'cagou'},
+    {word:'NICKEL',image:'⛏️',hint:'Le minerai de Calédonie',speak:'nickel'},
+    {word:'COEUR',image:'❤️',hint:'Il bat dans notre poitrine',speak:'cœur'},
+    {word:'SOLEIL',image:'☀️',hint:'Notre étoile',speak:'soleil'},
+    {word:'GECKO',image:'🦎',hint:'Petit lézard de Calédonie',speak:'gecko'},
+    {word:'RACINE',image:'🌱',hint:'La partie cachée de l\'arbre',speak:'racine'},
+    {word:'VOLCAN',image:'🌋',hint:'Il crache de la lave',speak:'volcan'},
+    {word:'NUAGE',image:'☁️',hint:'Il flotte dans le ciel',speak:'nuage'},
+    {word:'PLUIE',image:'🌧️',hint:'L\'eau qui tombe du ciel',speak:'pluie'},
+    {word:'PLANTE',image:'🌿',hint:'Elle pousse grâce au soleil',speak:'plante'},
+    {word:'TORTUE',image:'🐢',hint:'Elle pond ses œufs sur la plage',speak:'tortue'},
+    {word:'POUMON',image:'🫁',hint:'On respire avec lui',speak:'poumon'},
+    {word:'CERVEAU',image:'🧠',hint:'Il commande tout le corps',speak:'cerveau'},
+    {word:'BALEINE',image:'🐋',hint:'Elle nage dans l\'océan Pacifique',speak:'baleine'},
+    {word:'CYCLONE',image:'🌀',hint:'Grande tempête tropicale',speak:'cyclone'},
+    {word:'SAISON',image:'🍂',hint:'En Calédonie : saison fraîche et saison chaude',speak:'saison'},
+    {word:'RECIF',image:'🪸',hint:'Le corail forme le…',speak:'récif'},
+    {word:'VITAMINE',image:'🥦',hint:'Les légumes en contiennent',speak:'vitamine'},
+    {word:'OCEAN',image:'🌏',hint:'La Calédonie est dans l\'océan Pacifique',speak:'océan'},
+  ]
+};
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+const TEACHER_PIN_KEY = 'pnr_teacher_pin';
+let state = {
+  currentUser: null,
+  isTeacher: false,
+  soundEnabled: true,
+  currentSubject: null,
+  currentTopic: null,
+  currentMode: 'quiz',
+  quizQuestions: [],
+  quizIndex: 0,
+  quizScore: 0,
+  writingExercises: [],
+  writingIndex: 0,
+  writingScore: 0,
+  writingInput: '',
+  drawColor: '#1A237E',
+  drawSize: 3,
+  isErasing: false,
+  drawing: false,
+  lastX: 0, lastY: 0,
+  users: JSON.parse(localStorage.getItem('pnr_users') || '{}'),
+};
+function saveUsers(){ localStorage.setItem('pnr_users', JSON.stringify(state.users)); }
+function getUser(){ return state.users[state.currentUser]; }
+function getPin(){ return localStorage.getItem(TEACHER_PIN_KEY) || '1234'; }
+
+// ══════════════════════════════════════════════
+// SOUND / TTS
+// ══════════════════════════════════════════════
+function speak(text, lang='fr-FR'){
+  if(!state.soundEnabled || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang; u.rate = 0.85; u.pitch = 1.1;
+  window.speechSynthesis.speak(u);
+}
+function toggleSound(){
+  state.soundEnabled = !state.soundEnabled;
+  document.getElementById('sound-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+  if(state.soundEnabled) speak('Son activé !');
+}
+function speakQuestion(){
+  const q = state.quizQuestions[state.quizIndex];
+  if(q) speak(q.q);
+}
+function speakWriting(){
+  const ex = state.writingExercises[state.writingIndex];
+  if(ex) speak(ex.speak || ex.word);
+}
+function speakHelp(){
+  speak("Clique sur une matière pour commencer. Tu peux choisir un quiz ou des exercices d'écriture. Bonne chance !");
+}
+
+// ══════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════
+function doRegister(){
+  const name = document.getElementById('reg-name').value.trim();
+  const cls  = document.getElementById('reg-class').value;
+  const pass = document.getElementById('reg-pass').value;
+  if(!name||!cls||!pass){ showToast('Remplis tous les champs ! 😊'); return; }
+  if(state.users[name]){ showToast('Ce prénom est déjà pris !'); return; }
+  state.users[name]={ name, cls, pass, stars:0, exercises:0, streak:1,
+    scores:{francais:{},maths:{},langues:{},monde:{}},
+    wscores:{francais:{},maths:{},langues:{},monde:{}}, trophies:[] };
+  saveUsers(); loginUser(name);
+}
+function doLogin(){
+  const name = document.getElementById('login-name').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  if(!name||!pass){ showToast('Remplis ton prénom et mot de passe !'); return; }
+  const u = state.users[name];
+  if(!u){ showToast('Prénom inconnu. Inscris-toi !'); return; }
+  if(u.pass!==pass){ showToast('Mot de passe incorrect ! ❌'); return; }
+  loginUser(name);
+}
+function loginUser(name){
+  state.currentUser = name; state.isTeacher = false;
+  document.getElementById('main-header').style.display='flex';
+  document.getElementById('bottom-nav').style.display='flex';
+  updateHeaderUser(); goHome();
+  speak(`Bonjour ${name} ! Bienvenue sur l'espace de l'école de Ponérihouen !`);
+}
+function logout(){
+  state.currentUser = null; state.isTeacher = false;
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  document.getElementById('main-header').style.display='none';
+  document.getElementById('bottom-nav').style.display='none';
+  showScreen('screen-login');
+}
+function showTeacherPin(){ showScreen('screen-teacher-pin'); ['pin0','pin1','pin2','pin3'].forEach(id=>{document.getElementById(id).value='';}); document.getElementById('pin0').focus(); }
+function pinNext(i){ if(document.getElementById('pin'+i).value.length===1 && i<3) document.getElementById('pin'+(i+1)).focus(); }
+function checkTeacherPin(){
+  const pin = ['pin0','pin1','pin2','pin3'].map(id=>document.getElementById(id).value).join('');
+  if(pin===getPin()){
+    state.isTeacher=true;
+    document.getElementById('main-header').style.display='flex';
+    document.getElementById('bottom-nav').style.display='none';
+    document.getElementById('header-name').textContent='🏫 Maître/Maîtresse';
+    document.getElementById('header-avatar').textContent='👩‍🏫';
+    openTeacher();
+  } else { showToast('Code incorrect ! ❌'); }
+}
+
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function goHome(){
+  if(state.isTeacher){ openTeacher(); return; }
+  updateHomeStats(); showScreen('screen-home'); setActiveNav('nav-home');
+}
+function goProgress(){ updateProgressScreen(); showScreen('screen-progress'); setActiveNav('nav-prog'); }
+function setActiveNav(id){ document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active')); if(id) document.getElementById(id).classList.add('active'); }
+
+// ══════════════════════════════════════════════
+// HOME
+// ══════════════════════════════════════════════
+function updateHeaderUser(){
+  const u=getUser(); document.getElementById('header-name').textContent=u.name;
+  const av=['😊','🦁','🐢','🦜','🐠','⭐','🌺','🦋'];
+  document.getElementById('header-avatar').textContent=av[u.name.charCodeAt(0)%av.length];
+}
+function updateHomeStats(){
+  const u=getUser();
+  document.getElementById('welcome-name').textContent=`Bonjour ${u.name} ! 👋`;
+  document.getElementById('welcome-class').textContent=`${u.cls} • École de Ponérihouen`;
+  document.getElementById('stat-stars').textContent=u.stars;
+  document.getElementById('stat-exercises').textContent=u.exercises;
+  document.getElementById('stat-streak').textContent=u.streak;
+  ['francais','maths','langues','monde'].forEach(s=>{
+    const p=getSubjectPct(s);
+    document.getElementById(`prog-home-${s}`).style.width=p+'%';
+    document.getElementById(`prog-lbl-${s}`).textContent=p+' % réussi';
+  });
+}
+function getSubjectPct(subj){
+  const u=getUser(); const sc=u.scores[subj]; const wsc=u.wscores&&u.wscores[subj]||{};
+  const topics=SUBJECTS[subj].topics; let total=0,done=0;
+  topics.forEach(t=>{
+    if(sc[t.id]!==undefined){total+=100;done+=sc[t.id];}
+    if(wsc[t.id]!==undefined){total+=100;done+=wsc[t.id];}
+  });
+  return total?Math.round(done/total*100):0;
+}
+
+// ══════════════════════════════════════════════
+// SUBJECT SCREEN
+// ══════════════════════════════════════════════
+function openSubject(subj){
+  state.currentSubject=subj; const s=SUBJECTS[subj];
+  const hdr=document.getElementById('subj-header'); hdr.className='exo-header '+s.color;
+  document.getElementById('subj-icon').textContent=s.icon;
+  document.getElementById('subj-title').textContent=s.label;
+  document.getElementById('subj-desc').textContent=s.desc;
+  switchMode('quiz');
+  buildQuizTopics(subj); buildWritingTopics(subj);
+  showScreen('screen-subject'); setActiveNav('');
+  speak(s.label);
+}
+function switchMode(mode){
+  state.currentMode=mode;
+  document.getElementById('tab-quiz').classList.toggle('active',mode==='quiz');
+  document.getElementById('tab-writing').classList.toggle('active',mode==='writing');
+  document.getElementById('panel-quiz').style.display=mode==='quiz'?'block':'none';
+  document.getElementById('panel-writing').style.display=mode==='writing'?'block':'none';
+}
+function buildQuizTopics(subj){
+  const u=getUser(); const grid=document.getElementById('topic-grid'); grid.innerHTML='';
+  SUBJECTS[subj].topics.forEach(t=>{
+    const score=u.scores[subj][t.id];
+    const stxt=score!==undefined?`Quiz : ${score} %`:'Non commencé';
+    grid.innerHTML+=`<div class="topic-btn" onclick="startQuiz('${subj}','${t.id}')"><span class="t-icon">${t.icon}</span><div class="t-name">${t.name}</div><div class="t-score">${stxt}</div></div>`;
+  });
+}
+function buildWritingTopics(subj){
+  const u=getUser(); const grid=document.getElementById('writing-topic-grid'); grid.innerHTML='';
+  const exos=WRITING_EXERCISES[subj]||[];
+  if(!exos.length){ grid.innerHTML='<p style="color:#aaa;padding:10px">Bientôt disponible !</p>'; return; }
+  const wsc=u.wscores&&u.wscores[subj]||{};
+  // 3 levels: courts (≤4 lettres), moyens (5-6 lettres), longs (7+)
+  const short=exos.filter(e=>e.word.length<=4);
+  const mid=exos.filter(e=>e.word.length>=5&&e.word.length<=6);
+  const long=exos.filter(e=>e.word.length>=7);
+  const levels=[
+    {key:'short',icon:'⭐',name:'Mots courts',words:short,color:'#66BB6A'},
+    {key:'mid',icon:'⭐⭐',name:'Mots moyens',words:mid,color:'#FF7043'},
+    {key:'long',icon:'⭐⭐⭐',name:'Mots longs',words:long,color:'#9C27B0'},
+  ];
+  levels.forEach(lv=>{
+    if(!lv.words.length) return;
+    const sc=wsc[lv.key];
+    const stxt=sc!==undefined?`Meilleur : ${sc} %`:`${lv.words.length} mots`;
+    grid.innerHTML+=`<div class="topic-btn" onclick="startWritingLevel('${subj}','${lv.key}')">
+      <span class="t-icon" style="font-size:1.4rem">${lv.icon}</span>
+      <div class="t-name">${lv.name}</div>
+      <div class="t-score">${stxt}</div>
+    </div>`;
+  });
+  // Also one "all words" card
+  const scAll=wsc['all'];
+  const stxtAll=scAll!==undefined?`Meilleur : ${scAll} %`:`${exos.length} mots au total`;
+  grid.innerHTML+=`<div class="topic-btn" onclick="startWriting('${subj}')"><span class="t-icon">🎲</span><div class="t-name">Mélange aléatoire</div><div class="t-score">${stxtAll}</div></div>`;
+}
+function startWritingLevel(subj,level){
+  const exos=WRITING_EXERCISES[subj]||[];
+  let pool;
+  if(level==='short') pool=exos.filter(e=>e.word.length<=4);
+  else if(level==='mid') pool=exos.filter(e=>e.word.length>=5&&e.word.length<=6);
+  else pool=exos.filter(e=>e.word.length>=7);
+  state.currentSubject=subj; state.currentWritingLevel=level;
+  state.writingExercises=shuffle([...pool]).slice(0,6);
+  state.writingIndex=0; state.writingScore=0; state.writingInput='';
+  setWritingMode('keyboard'); renderWriting(); showScreen('screen-writing');
+}
+
+// ══════════════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════════════
+function startQuiz(subj,topic){
+  state.currentSubject=subj; state.currentTopic=topic;
+  state.quizQuestions=shuffle([...QUESTIONS[subj][topic]]).slice(0,5);
+  state.quizIndex=0; state.quizScore=0;
+  renderQuestion(); showScreen('screen-quiz');
+}
+function renderQuestion(){
+  const q=state.quizQuestions[state.quizIndex];const tot=state.quizQuestions.length;
+  document.getElementById('quiz-q-num').textContent=`Question ${state.quizIndex+1} / ${tot}`;
+  document.getElementById('quiz-q-text').textContent=q.q;
+  document.getElementById('quiz-prog-fill').style.width=(state.quizIndex/tot*100)+'%';
+  document.getElementById('speak-q-btn').style.display=state.soundEnabled?'inline-flex':'none';
+  const fb=document.getElementById('feedback-box'); fb.className='feedback-box'; fb.style.display='none';
+  document.getElementById('btn-next').style.display='none';
+  const opts=document.getElementById('quiz-options'); opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button'); b.className='quiz-opt'; b.textContent=o;
+    b.onclick=()=>answerQuestion(i); opts.appendChild(b);
+  });
+  if(state.soundEnabled) setTimeout(()=>speak(q.q),300);
+}
+function answerQuestion(chosen){
+  const q=state.quizQuestions[state.quizIndex];
+  document.querySelectorAll('.quiz-opt').forEach(b=>{b.classList.add('answered');b.onclick=null;});
+  const fb=document.getElementById('feedback-box'); fb.style.display='flex';
+  const allOpts=document.querySelectorAll('.quiz-opt');
+  if(chosen===q.ans){
+    state.quizScore++; allOpts[chosen].classList.add('correct');
+    fb.className='feedback-box show good';
+    document.getElementById('feedback-icon').textContent='🎉';
+    document.getElementById('feedback-text').textContent=q.fb;
+    speak('Bravo ! '+q.fb);
+  } else {
+    allOpts[chosen].classList.add('wrong'); allOpts[q.ans].classList.add('correct');
+    fb.className='feedback-box show bad';
+    document.getElementById('feedback-icon').textContent='💡';
+    document.getElementById('feedback-text').textContent=q.fb;
+    speak('Pas tout à fait. '+q.fb);
+  }
+  document.getElementById('btn-next').style.display='block';
+}
+function nextQuestion(){
+  state.quizIndex++;
+  if(state.quizIndex<state.quizQuestions.length) renderQuestion(); else showResult();
+}
+function showResult(){
+  const total=state.quizQuestions.length; const score=state.quizScore;
+  const pct=Math.round(score/total*100);
+  const u=getUser();
+  const prev=u.scores[state.currentSubject][state.currentTopic]||0;
+  u.scores[state.currentSubject][state.currentTopic]=Math.max(prev,pct);
+  u.exercises++; const se=score>=4?3:score>=3?2:score>=2?1:0; u.stars+=se;
+  checkTrophies(u); saveUsers();
+  document.getElementById('quiz-prog-fill').style.width='100%';
+  document.getElementById('result-score').textContent=`${score} / ${total}`;
+  document.getElementById('result-stars').textContent='⭐'.repeat(se)+'☆'.repeat(3-se);
+  let emoji,title,msg;
+  if(pct===100){emoji='🏆';title='Parfait !';msg='Tu as tout réussi ! Champion(ne) !';}
+  else if(pct>=80){emoji='🌟';title='Excellent !';msg='Très bon travail !';}
+  else if(pct>=60){emoji='😊';title='Bien joué !';msg='Tu progresses bien !';}
+  else{emoji='💪';title='Continue !';msg='Ne te décourage pas, réessaie !';}
+  document.getElementById('result-emoji').textContent=emoji;
+  document.getElementById('result-title').textContent=title;
+  document.getElementById('result-msg').textContent=msg;
+  speak(title+' '+msg);
+  showScreen('screen-result');
+}
+function retryQuiz(){ startQuiz(state.currentSubject,state.currentTopic); }
+
+// ══════════════════════════════════════════════
+// WRITING EXERCISES
+// ══════════════════════════════════════════════
+let wMode='keyboard';
+function startWriting(subj){
+  state.currentSubject=subj; state.currentWritingLevel='all';
+  state.writingExercises=shuffle([...WRITING_EXERCISES[subj]]).slice(0,6);
+  state.writingIndex=0; state.writingScore=0; state.writingInput='';
+  setWritingMode('keyboard'); renderWriting(); showScreen('screen-writing');
+}
+function setWritingMode(m){
+  wMode=m;
+  document.getElementById('wm-keyboard').classList.toggle('active',m==='keyboard');
+  document.getElementById('wm-draw').classList.toggle('active',m==='draw');
+  document.getElementById('wmode-keyboard').style.display=m==='keyboard'?'block':'none';
+  document.getElementById('wmode-draw').style.display=m==='draw'?'block':'none';
+  if(m==='draw') initCanvas();
+}
+function renderWriting(){
+  const ex=state.writingExercises[state.writingIndex];
+  const tot=state.writingExercises.length;
+  document.getElementById('w-q-num').textContent=`Exercice ${state.writingIndex+1} / ${tot}`;
+  document.getElementById('w-prog-fill').style.width=(state.writingIndex/tot*100)+'%';
+  document.getElementById('w-image').textContent=ex.image;
+  document.getElementById('w-prompt').textContent=`Écris le mot : ${ex.word.replace(/./g,'_ ')}`;
+  document.getElementById('w-hint').textContent='💡 '+ex.hint;
+  document.getElementById('w-feedback-box').className='feedback-box';
+  document.getElementById('w-feedback-box').style.display='none';
+  document.getElementById('w-btn-next').style.display='none';
+  state.writingInput='';
+  document.getElementById('w-input').value='';
+  buildKeyboard(ex.word);
+  if(wMode==='draw') clearCanvas();
+  if(state.soundEnabled) setTimeout(()=>speak(ex.speak||ex.word),300);
+}
+function buildKeyboard(word){
+  // Letters: word letters shuffled + 8 random fillers
+  const alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const needed=[...new Set(word.split(''))];
+  let extras=[];
+  while(extras.length<8){
+    const l=alpha[Math.floor(Math.random()*alpha.length)];
+    if(!needed.includes(l)&&!extras.includes(l)) extras.push(l);
+  }
+  const all=shuffle([...needed,...extras]);
+  const kb=document.getElementById('w-keyboard'); kb.innerHTML='';
+  // Space & backspace
+  all.forEach(l=>{
+    const k=document.createElement('button');
+    k.className='kb-key'; k.textContent=l;
+    k.onclick=()=>typeKey(l); kb.appendChild(k);
+  });
+  // Backspace key
+  const bk=document.createElement('button');
+  bk.className='kb-key special'; bk.textContent='⌫';
+  bk.onclick=()=>typeKey('⌫'); kb.appendChild(bk);
+}
+function typeKey(k){
+  if(document.getElementById('w-btn-next').style.display!=='none') return;
+  if(k==='⌫') state.writingInput=state.writingInput.slice(0,-1);
+  else state.writingInput+=k;
+  document.getElementById('w-input').value=state.writingInput;
+}
+function clearWritingInput(){ state.writingInput=''; document.getElementById('w-input').value=''; }
+function validateWriting(){
+  if(document.getElementById('w-btn-next').style.display!=='none') return;
+  const ex=state.writingExercises[state.writingIndex];
+  const answer=(wMode==='draw')?ex.word:state.writingInput.trim().toUpperCase();
+  const correct=wMode==='draw'||answer===ex.word.toUpperCase();
+  const fb=document.getElementById('w-feedback-box'); fb.style.display='flex';
+  if(correct){
+    state.writingScore++;
+    fb.className='feedback-box show good';
+    document.getElementById('w-feedback-icon').textContent='🎉';
+    document.getElementById('w-feedback-text').textContent=`Bravo ! Le mot est bien ${ex.word} !`;
+    speak('Bravo ! Le mot est '+ex.speak);
+  } else {
+    fb.className='feedback-box show bad';
+    document.getElementById('w-feedback-icon').textContent='💡';
+    document.getElementById('w-feedback-text').textContent=`Le mot était : ${ex.word}. Réessaie !`;
+    speak('Pas tout à fait. Le mot est '+ex.speak);
+  }
+  document.getElementById('w-btn-next').style.display='block';
+}
+function nextWriting(){
+  state.writingIndex++;
+  if(state.writingIndex<state.writingExercises.length){ renderWriting(); }
+  else { showWritingResult(); }
+}
+function showWritingResult(){
+  const total=state.writingExercises.length; const score=state.writingScore;
+  const pct=Math.round(score/total*100);
+  const u=getUser();
+  if(!u.wscores) u.wscores={francais:{},maths:{},langues:{},monde:{}};
+  const subj=state.currentSubject;
+  const levelKey=state.currentWritingLevel||'all';
+  const prev=u.wscores[subj][levelKey]||0;
+  u.wscores[subj][levelKey]=Math.max(prev,pct);
+  u.exercises++; const se=score>=5?3:score>=4?2:score>=3?1:0; u.stars+=se;
+  checkTrophies(u); saveUsers();
+  document.getElementById('w-prog-fill').style.width='100%';
+  document.getElementById('result-score').textContent=`${score} / ${total}`;
+  document.getElementById('result-stars').textContent='⭐'.repeat(se)+'☆'.repeat(3-se);
+  let emoji,title,msg;
+  if(pct===100){emoji='🏆';title='Parfait !';msg='Tous les mots écrits ! Excellent !';}
+  else if(pct>=80){emoji='✍️';title='Très bien !';msg='Tu écris de mieux en mieux !';}
+  else if(pct>=50){emoji='📝';title='Continue !';msg='Entraîne-toi encore un peu !';}
+  else{emoji='💪';title='Courage !';msg='L\'écriture, ça s\'apprend avec de la pratique !';}
+  document.getElementById('result-emoji').textContent=emoji;
+  document.getElementById('result-title').textContent=title;
+  document.getElementById('result-msg').textContent=msg;
+  speak(title+' '+msg);
+  showScreen('screen-result');
+}
+
+// ══════════════════════════════════════════════
+// CANVAS (DRAW MODE)
+// ══════════════════════════════════════════════
+function initCanvas(){
+  const canvas=document.getElementById('drawing-canvas');
+  canvas.width=canvas.offsetWidth; canvas.height=180;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fafeff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+  // Ruled lines
+  ctx.strokeStyle='#d0eeff'; ctx.lineWidth=1;
+  for(let y=40;y<180;y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }
+  setupCanvasEvents(canvas);
+}
+function setupCanvasEvents(canvas){
+  canvas.onmousedown=e=>{state.drawing=true; const r=canvas.getBoundingClientRect(); state.lastX=e.clientX-r.left; state.lastY=e.clientY-r.top;};
+  canvas.onmousemove=e=>{if(!state.drawing)return; const r=canvas.getBoundingClientRect(); draw(canvas,e.clientX-r.left,e.clientY-r.top);};
+  canvas.onmouseup=canvas.onmouseleave=()=>{state.drawing=false;};
+  canvas.ontouchstart=e=>{e.preventDefault(); state.drawing=true; const r=canvas.getBoundingClientRect(); const t=e.touches[0]; state.lastX=t.clientX-r.left; state.lastY=t.clientY-r.top;};
+  canvas.ontouchmove=e=>{e.preventDefault(); if(!state.drawing)return; const r=canvas.getBoundingClientRect(); const t=e.touches[0]; draw(canvas,t.clientX-r.left,t.clientY-r.top);};
+  canvas.ontouchend=()=>{state.drawing=false;};
+}
+function draw(canvas,x,y){
+  const ctx=canvas.getContext('2d');
+  ctx.strokeStyle=state.isErasing?'#fafeff':state.drawColor;
+  ctx.lineWidth=state.isErasing?20:state.drawSize;
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(state.lastX,state.lastY); ctx.lineTo(x,y); ctx.stroke();
+  state.lastX=x; state.lastY=y;
+}
+function clearCanvas(){
+  const canvas=document.getElementById('drawing-canvas');
+  if(!canvas.width) return;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fafeff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle='#d0eeff'; ctx.lineWidth=1;
+  for(let y=40;y<180;y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }
+}
+function setColor(c,el){ state.drawColor=c; state.isErasing=false; document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('selected')); el.classList.add('selected'); }
+function setSize(s,el){ state.drawSize=s; document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); }
+function toggleEraser(){ state.isErasing=!state.isErasing; document.querySelector('.btn-canvas.erase').style.background=state.isErasing?'#FF7043':'#fff'; document.querySelector('.btn-canvas.erase').style.color=state.isErasing?'#fff':'#FF7043'; }
+
+// ══════════════════════════════════════════════
+// PROGRESS SCREEN
+// ══════════════════════════════════════════════
+function updateProgressScreen(){
+  ['francais','maths','langues','monde'].forEach(s=>{
+    const p=getSubjectPct(s);
+    document.getElementById(`pg-${s}`).style.width=p+'%';
+    document.getElementById(`pct-${s}`).textContent=p+' %';
+  });
+  const u=getUser(); const row=document.getElementById('trophy-row');
+  if(!u.trophies.length){ row.innerHTML='<div class="trophy"><div class="t-ico">🔒</div><div class="t-lbl">À découvrir</div></div>'; }
+  else { row.innerHTML=u.trophies.map(t=>`<div class="trophy"><div class="t-ico">${t.ico}</div><div class="t-lbl">${t.lbl}</div></div>`).join(''); }
+}
+function checkTrophies(u){
+  const defs=[
+    {id:'first_ex',ico:'🎉',lbl:'1er exercice',cond:()=>u.exercises>=1},
+    {id:'ten_ex',ico:'🔟',lbl:'10 exercices',cond:()=>u.exercises>=10},
+    {id:'stars10',ico:'⭐',lbl:'10 étoiles',cond:()=>u.stars>=10},
+    {id:'stars30',ico:'🌟',lbl:'30 étoiles',cond:()=>u.stars>=30},
+    {id:'writing1',ico:'✍️',lbl:'1er écrivain',cond:()=>u.wscores&&Object.values(u.wscores).some(s=>Object.keys(s).length>0)},
+    {id:'fr100',ico:'📖',lbl:'Expert Français',cond:()=>getSubjectPct('francais')>=80},
+    {id:'ma100',ico:'🔢',lbl:'Expert Maths',cond:()=>getSubjectPct('maths')>=80},
+    {id:'all_done',ico:'🏆',lbl:'Toutes matières',cond:()=>['francais','maths','langues','monde'].every(s=>getSubjectPct(s)>40)},
+  ];
+  defs.forEach(t=>{ if(t.cond()&&!u.trophies.find(x=>x.id===t.id)){ u.trophies.push({id:t.id,ico:t.ico,lbl:t.lbl}); showToast(`🏅 Nouveau trophée : ${t.lbl} !`); speak('Nouveau trophée : '+t.lbl); } });
+}
+
+// ══════════════════════════════════════════════
+// TEACHER MODE
+// ══════════════════════════════════════════════
+function openTeacher(){
+  buildTeacherOverview(); populateStudentTable('all'); populateSettings();
+  showScreen('screen-teacher'); setActiveNav('');
+  // show a teacher nav
+  document.getElementById('bottom-nav').innerHTML=`
+    <div class="nav-item active" onclick="openTeacher()"><span class="nav-ico">📊</span>Tableau</div>
+    <div class="nav-item" onclick="logout()"><span class="nav-ico">🚪</span>Quitter</div>`;
+  document.getElementById('bottom-nav').style.display='flex';
+}
+function teacherTab(tab){
+  document.querySelectorAll('.teacher-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('t-overview').style.display=tab==='overview'?'block':'none';
+  document.getElementById('t-students').style.display=tab==='students'?'block':'none';
+  document.getElementById('t-settings').style.display=tab==='settings'?'block':'none';
+}
+function buildTeacherOverview(){
+  const users=Object.values(state.users);
+  const nbStudents=users.length;
+  const nbExos=users.reduce((s,u)=>s+(u.exercises||0),0);
+  const nbStars=users.reduce((s,u)=>s+(u.stars||0),0);
+  const pctAll=['francais','maths','langues','monde'].map(s=>users.length?Math.round(users.reduce((sum,u)=>{
+    const sc=u.scores[s]; const keys=Object.keys(sc); return sum+(keys.length?keys.reduce((a,k)=>a+sc[k],0)/keys.length:0);
+  },0)/Math.max(users.length,1)):0);
+  document.getElementById('t-stats-grid').innerHTML=`
+    <div class="t-stat"><div class="ts-val">${nbStudents}</div><div class="ts-lbl">Élèves inscrits</div></div>
+    <div class="t-stat"><div class="ts-val">${nbExos}</div><div class="ts-lbl">Exercices faits</div></div>
+    <div class="t-stat"><div class="ts-val">${nbStars}</div><div class="ts-lbl">Étoiles gagnées</div></div>
+    <div class="t-stat"><div class="ts-val">${users.length?Math.round(pctAll.reduce((a,b)=>a+b,0)/4):0}%</div><div class="ts-lbl">Score moyen global</div></div>`;
+  const COLORS={francais:'#FF7043',maths:'#42A5F5',langues:'#66BB6A',monde:'#CE93D8'};
+  const LABELS={francais:'Français',maths:'Mathématiques',langues:'Langues',monde:'Monde'};
+  document.getElementById('t-charts').innerHTML=['francais','maths','langues','monde'].map((s,i)=>`
+    <div class="chart-bar-wrap">
+      <div class="chart-label">${LABELS[s]}</div>
+      <div class="chart-outer"><div class="chart-inner" style="width:${pctAll[i]}%;background:${COLORS[s]}"><span>${pctAll[i]}%</span></div></div>
+    </div>`).join('');
+}
+function populateStudentTable(filter){
+  const tbody=document.getElementById('student-tbody'); tbody.innerHTML='';
+  const users=Object.values(state.users).filter(u=>filter==='all'||u.cls===filter);
+  if(!users.length){ tbody.innerHTML='<tr><td colspan="8" style="text-align:center;color:#aaa;padding:20px">Aucun élève</td></tr>'; return; }
+  users.sort((a,b)=>b.stars-a.stars).forEach(u=>{
+    const bar=s=>{ const sc=u.scores[s]; const k=Object.keys(sc); const p=k.length?Math.round(k.reduce((a,b)=>a+sc[b],0)/k.length):0; return `<div style="display:flex;align-items:center;gap:4px"><span>${p}%</span><div class="mini-bar-wrap"><div class="mini-bar ${s}" style="width:${p}%"></div></div></div>`; };
+    tbody.innerHTML+=`<tr>
+      <td><strong>${u.name}</strong></td>
+      <td><span class="badge-cls ${u.cls}">${u.cls}</span></td>
+      <td>⭐${u.stars}</td>
+      <td>${u.exercises}</td>
+      <td>${bar('francais')}</td>
+      <td>${bar('maths')}</td>
+      <td>${bar('langues')}</td>
+      <td>${bar('monde')}</td>
+    </tr>`;
+  });
+}
+function filterStudents(f,el){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active');
+  populateStudentTable(f);
+}
+function exportCSV(){
+  const rows=[['Prénom','Classe','Étoiles','Exercices','% Français','% Maths','% Langues','% Monde']];
+  Object.values(state.users).forEach(u=>{
+    const pct=s=>{ const sc=u.scores[s]; const k=Object.keys(sc); return k.length?Math.round(k.reduce((a,b)=>a+sc[b],0)/k.length):0; };
+    rows.push([u.name,u.cls,u.stars,u.exercises,pct('francais'),pct('maths'),pct('langues'),pct('monde')]);
+  });
+  const csv=rows.map(r=>r.join(';')).join('\n');
+  const a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='resultats_eleves.csv'; a.click();
+}
+function populateSettings(){
+  const sel=document.getElementById('del-student-select'); sel.innerHTML='';
+  Object.keys(state.users).forEach(name=>{ const o=document.createElement('option'); o.value=name; o.textContent=name+' ('+state.users[name].cls+')'; sel.appendChild(o); });
+}
+function changePin(){
+  const p=document.getElementById('new-pin').value.trim();
+  if(!/^\d{4}$/.test(p)){ showToast('Le code doit avoir 4 chiffres !'); return; }
+  localStorage.setItem(TEACHER_PIN_KEY,p); showToast('Code PIN mis à jour ! ✅');
+  document.getElementById('new-pin').value='';
+}
+function deleteStudent(){
+  const name=document.getElementById('del-student-select').value;
+  if(!name){ showToast('Aucun élève sélectionné'); return; }
+  if(!confirm(`Supprimer le compte de ${name} ?`)) return;
+  delete state.users[name]; saveUsers();
+  buildTeacherOverview(); populateStudentTable('all'); populateSettings();
+  showToast(`Compte de ${name} supprimé.`);
+}
+
+// ══════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];} return arr; }
+let toastTimeout;
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>t.classList.remove('show'),3200); }
+
+// KEYBOARD SHORTCUTS
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    if(document.getElementById('screen-login').classList.contains('active')) doLogin();
+    else if(document.getElementById('screen-register').classList.contains('active')) doRegister();
+    else if(document.getElementById('screen-teacher-pin').classList.contains('active')) checkTeacherPin();
+  }
+});
+
+// Resize canvas on orientation change
+window.addEventListener('resize',()=>{ if(wMode==='draw'&&document.getElementById('screen-writing').classList.contains('active')) initCanvas(); });
+</script>
+</body>
+</html>
